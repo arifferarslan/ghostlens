@@ -1,0 +1,69 @@
+name: macOS derleme
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Derlenecek ref (boşsa seçili ref)"
+        required: false
+        default: ""
+
+concurrency:
+  group: macos-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      - name: En yeni kararlı Xcode'u seç
+        # Swift 6.1.2'deki SwiftPM, Sparkle ikili paketini indirirken "already exists in file system" ile düşüyor.
+        # Yerelde Swift 6.4 ile sorunsuz; koşucudaki en yeni kararlı Xcode'a geç.
+        run: |
+          ls -d /Applications/Xcode_*.app
+          newest="$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|rc' | sort -V | tail -1)"
+          sudo xcode-select -s "$newest"
+          echo "Seçilen: $newest"
+      - name: Swift sürümü
+        run: swift --version
+      - name: Debug derleme
+        run: swift build
+      - name: Release derleme
+        run: swift build -c release
+      - name: Testler (test hedefi varsa)
+        run: |
+          if grep -q "testTarget" Package.swift; then
+            swift test
+          else
+            echo "testTarget yok — swift test atlandı"
+          fi
+      - name: Uygulama paketi (imzasız)
+        run: |
+          set -eu
+          APP=build/Ghostlens.app
+          BIN="$(swift build -c release --show-bin-path)/EkranAsistani"
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+          cp "$BIN" "$APP/Contents/MacOS/EkranAsistani"
+          cp Resources/Info.plist "$APP/Contents/Info.plist"
+          cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+          # Sparkle.framework pakette olmazsa uygulama temiz makinede açılmaz.
+          BIN_DIR="$(dirname "$BIN")"
+          mkdir -p "$APP/Contents/Frameworks"
+          ditto "$BIN_DIR/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
+          install_name_tool -add_rpath "@executable_path/../Frameworks" "$APP/Contents/MacOS/EkranAsistani"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --verbose=2 "$APP"
+          plutil -lint "$APP/Contents/Info.plist"
+          du -sh "$APP"
+      - name: Paketi sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ghostlens-app-unsigned
+          path: build/Ghostlens.app

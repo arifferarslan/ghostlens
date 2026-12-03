@@ -1,0 +1,46 @@
+name: "Topluluk Önerisi / Geri Bildirim"
+description: "Ghostlens için etiketli özellik önerisi, UX fikri veya hata bildirimi bırakın (AI destekli değerlendirme havuzuna düşer)."
+title: "[Öneri] "
+labels: ["community-feedback", "ai-triage-ready"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ghostlens toplulukla birlikte gelişiyor. Gönderdiğiniz öneriler etiketlenerek geliştirme havuzuna alınır; en faydalı fikirler önceliklendirilerek sonraki sürümlere eklenir.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Kategori"
+      options:
+        - "Özellik Önerisi (feature-request)"
+        - "Kullanım & UX (ux)"
+        - "Hata Bildirimi (bug)"
+        - "Yeni AI Sağlayıcı / Model (ai-provider)"
+        - "Gizlilik & Performans (privacy-perf)"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: areas
+    attributes:
+      label: "İlgili alanlar"
+      options:
+        - label: "Toplantı akışı (meeting-flow)"
+        - label: "Kalıcı talimat & Otomatik izle (standing-instruction)"
+        - label: "Ekran okuma / Metin + Pano (screen-reading)"
+        - label: "Klavye kısayolları (shortcuts)"
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "Öneri veya Geri Bildirim"
+      placeholder: "Hangi senaryoda ihtiyaç duydunuz? Nasıl çalışsa işinizi çok kolaylaştırırdı?"
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: "Ortam (isteğe bağlı)"
+      placeholder: "ör. macOS 15.2 · M3 · Claude aboneliği · Metin + Pano"

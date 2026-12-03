@@ -1,0 +1,9 @@
+.build/
+build/
+*.app
+*.dmg
+.DS_Store
+.swiftpm/
+.signing/
+*.xcuserdata/
+.vscode/
