@@ -1,168 +1,133 @@
 # Ghostlens
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-62d6ff.svg)](LICENSE)
-[![Platform: macOS 14+](https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-8f6dff.svg)](#kurulum)
-[![SwiftUI](https://img.shields.io/badge/Native-SwiftUI-f05138.svg)](#nasıl-çalışır)
+[![Platform: macOS 14+](https://img.shields.io/badge/macOS-14%2B%20Apple%20Silicon-8f6dff.svg)](#installation)
+[![SwiftUI](https://img.shields.io/badge/Native-SwiftUI-f05138.svg)](#architecture)
+[![Release](https://img.shields.io/github/v/release/arifferarslan/ghostlens?color=38d996)](https://github.com/arifferarslan/ghostlens/releases)
+
+<p align="center"><strong>English</strong> · <a href="README.tr.md">Türkçe</a></p>
 
 <p align="center"><img src="assets/hero.jpg" alt="Ghostlens" width="100%"></p>
 
-**Ekran paylaşımında görünmeyen, ekran kaydı izni istemeyen açık kaynaklı macOS yapay zekâ asistanı.**
+**Open-source native macOS AI screen assistant that stays invisible during screen shares — without requesting Screen Recording permission.**
 
-> *Open-source native macOS screen assistant invisible to Zoom/Meet/Teams screen shares. Reads screen text via Accessibility API without Screen Recording permission, supports standing instructions & auto-watch, and connects directly to your own Claude, ChatGPT, OpenAI, or DeepSeek account.*
+Ghostlens reads screen text via the macOS Accessibility API, keeps its floating glass panel and selection frame completely out of Zoom, Google Meet, and Microsoft Teams screen shares, supports persistent standing instructions with auto-watch, and connects directly to your own **Claude**, **ChatGPT**, **OpenAI**, or **DeepSeek** account with zero intermediary servers.
 
-### Neden Ghostlens?
+## Why Ghostlens?
 
-- **Ekran kaydı açmadan algılar (tespit edilemez):** Varsayılan **Metin + Pano** modu ekran görüntüsü almaz ve macOS Ekran Kaydı izni istemez — menü çubuğunda kayıt noktası çıkmaz. Tüm Ghostlens pencereleri ve seçim çerçevesi Zoom, Google Meet ve Teams ekran paylaşımlarına düşmez.
-- **Kalıcı Talimat + Otomatik İzle:** Toplantı öncesi veya anında kalıcı bir talimat ver (*"Sorulursa 2 cümleyle madde madde cevap ver"*, *"Formdaki hataları yakala"*). **Otomatik izle** açıkken ekran değiştikçe sessizce takip eder, söyleyecek bir şey olduğunda konuşur.
-- **%100 açık kaynak · sıfır aracı sunucu:** Abonelik veya davet token'ı yok. Kendi Claude / ChatGPT aboneliğin ya da API anahtarınla (Claude, OpenAI, DeepSeek) çalışır; isteklerin doğrudan seçtiğin sağlayıcıya gider.
+- **Undetectable by default (no Screen Recording permission):** The default **Text + Clipboard** mode never takes screenshots and never asks for macOS Screen Recording permission — no menu bar recording indicator ever appears.
+- **Invisible in screen shares:** All Ghostlens windows, panels, and selection overlays are excluded from screen capture in Zoom, Google Meet, Teams, and similar tools.
+- **Standing Instructions + Auto-Watch:** Give Ghostlens a persistent instruction ahead of a meeting or document review (e.g., *"Reply in 2 concise bullet points when asked"*, *"Flag risky clauses"*). With **Auto-watch** enabled, it quietly monitors the selected area as content changes and only speaks up when there is something useful to say.
+- **100% open source · bring your own AI:** No extra subscription, no invite tokens, and no proxy server. Use your existing Claude or ChatGPT subscription (via official CLIs) or your own API key (Claude, OpenAI, DeepSeek). Requests go straight from your Mac to your chosen provider.
 
-## Ne yapar
+## Key Features
 
-- **⌘⇧2** ile Shift+Cmd+4 gibi bir alan seçersin. Tıklarsan ya da Enter'a basarsan aktif pencereyi takip eder. Esc iptal eder.
-- Alan kesik çizgili bir çerçeveyle işaretlenir. Yanında **yarı şeffaf bir panel** açılır ve sen **Bitir** diyene kadar alanı izler.
-- Panele sorunu yazarsın, asistan alanın o anki hâline bakıp Türkçe cevap verir. Hazır düğmeler: Çevir, Açıkla, Ne yapmalıyım?, Panodaki.
-- **Talimat**: kalıcı bir talimat yazarsın (ör. "cevapları madde madde ver"). Sen silene kadar her yanıtta uygulanır, uygulama kapanınca da kalır.
-- **Otomatik izle** açıkken ekran her değişip durulduğunda talimata göre kendiliğinden bakar ve sadece söyleyecek bir şey varsa konuşur. Kapalıyken yalnızca sen sorduğunda çalışır.
-- Yanıtların üstüne gelince **Kopyala**, yanıt sürerken **durdur** düğmesi çıkar.
-- **⌃⌘⇧4** ile bir alanın görüntüsünü panoya alırsan asistan onu hemen yorumlar. Bunun için izin gerekmez.
-- **⌘⇧1** paneli gösterir ya da gizler. Sesli yazmak için macOS diktesi (Fn Fn) panelde çalışır.
+- **Select any region or window (`⌘⇧2`):** Drag to select an area just like macOS screenshots, or click / press `Enter` to follow the active window (`Esc` cancels).
+- **Floating frosted-glass panel (`⌘⇧1`):** Toggle the always-on-top panel beside your selected area. Ask custom questions or use quick actions (*Translate*, *Explain*, *What should I do?*, *Clipboard*).
+- **Standing Instructions:** Pin a persistent instruction that applies to every reply until you clear it (preserved across restarts).
+- **Auto-Watch:** Automatically analyzes the watched region once screen changes settle, staying silent unless your instruction calls for a response.
+- **Instant Clipboard Analysis (`⌃⌘⇧4`):** Copy any screenshot region to the clipboard and Ghostlens comments on it immediately — no Screen Recording permission needed. Password managers are automatically skipped.
+- **Streaming replies & Dictation:** Hover over any reply to copy, stop streaming mid-response, or use native macOS Dictation (`Fn Fn`) inside the panel.
+- **Bilingual UI:** Built-in English and Turkish interface switchable in Settings.
 
-## Görme yöntemi
+## Vision Modes
 
-| Yöntem | Nasıl görür | İzin |
+| Mode | How it sees | macOS Permission |
 |---|---|---|
-| **Metin + Pano** (varsayılan) | Erişilebilirlik API'siyle ekrandaki yazıları doğrudan okur. Görseller için pano kullanılır. | Erişilebilirlik |
-| Ekran görüntüsü | Alanın görüntüsünü alır, resim ve diyagramları da görür. Daha pahalıdır. | Ekran ve Sistem Ses Kaydı |
+| **Text + Clipboard** *(default)* | Reads on-screen text directly via the macOS Accessibility API. Use clipboard (`⌃⌘⇧4`) for images and diagrams. | Accessibility |
+| **Screenshot** *(optional)* | Captures the selected region as an image via ScreenCaptureKit to read visuals, charts, and diagrams. | Screen & System Audio Recording |
 
-Yöntem Ayarlar › Beyin sekmesinden değiştirilir. Ekran kaydı izni yalnızca ikinci yöntem seçilirse istenir.
+Switch modes anytime under **Settings › Vision**. Screen Recording permission is never requested unless you explicitly enable **Screenshot** mode.
 
-Metin okuma tarayıcılarda (Chrome ve Electron uygulamaları için web erişilebilirliği otomatik açılır), Terminal'de (sadece görünen kısım okunur), Xcode'da, PDF görüntüleyicilerde ve standart macOS uygulamalarında çalışır. Resmin içindeki yazıyı ya da bir diyagramı göremez. Bunlar için ⌃⌘⇧4 ile panoya al.
+Text reading works across browsers (web accessibility is enabled automatically for Chrome and Electron apps), Terminal (visible viewport), Xcode, PDF viewers, and native macOS apps.
 
-## Beyin
+## Supported AI Brains
 
-Yanıtları bir "beyin" üretir; Ayarlar › Yapay Zekâ'nın en üstünden seçilir. Bu sürümde beş beyin çalışır:
-- **Claude API**: kendi Anthropic anahtarını girersin, anahtar bu Mac'te şifreli olarak saklanır ve kullanım ücreti kendi hesabına yansır.
-- **OpenAI API**: kendi OpenAI anahtarını girersin, anahtar ayrı bir kayıtta, bu Mac'te şifreli olarak saklanır. Model kimliği Ayarlar'daki metin alanında düzenlenir (varsayılan `gpt-6-astra`). Sorular ve otomatik kontroller aynı modeli kullanır. Token kullanımı kaydedilir, ancak uygulamada OpenAI fiyat tablosu olmadığı için panelde tutar yerine "tutar bilinmiyor" yazar.
-- **DeepSeek API**: kendi DeepSeek anahtarını girersin, anahtar ayrı bir kayıtta (`deepseek-api-key`), bu Mac'te şifreli olarak saklanır. OpenAI uyumlu aynı istemci kullanılır; model listesi `/models` adresinden alınır ve varsayılan genel sohbet modeli `deepseek-chat`tir. Token kullanımı önbellek isabetiyle birlikte kaydedilir ve panelde yaklaşık tutar DeepSeek fiyatlarıyla gösterilir. Görsel göndermez; ekrandan okunan metin DeepSeek sunucularına (Çin) gider. Otomatik izleme açılabilir.
-- **Claude aboneliği**: Mac'inde kurulu resmî Claude Code CLI'ı (`claude`) senin girişinle çalışır; ayrı anahtar gerekmez, cevaplar aboneliğinden düşer. Ghostlens oturum bilgilerini okumaz, saklamaz, taşımaz. Alan seçip oturum başlattığında CLI arka planda bir kez başlatılır ve süreç sıcak tutulur; ikinci sorudan itibaren ilk kelime daha çabuk gelir. Isıtmada istek gönderilmez, abonelik kotası harcanmaz. Otomatik izleme bu modda kapalıdır (ayrı karar); maliyet yerine "abonelik" yazar.
-- **ChatGPT aboneliği**: Mac'te kurulu resmî OpenAI Codex CLI'ı (`codex`) senin ChatGPT girişinle çalışır; kullanım ChatGPT aboneliğinden düşer. Ghostlens hiçbir oturum/token dosyasını okumaz, saklamaz, taşımaz. Codex kendi varsayılan modelini kullanır; otomatik izleme bu beyinde kapalıdır. `codex` PATH'te yoksa ChatGPT masaüstü uygulamasının içindeki CLI kullanılır.
+Choose your preferred provider under **Settings › AI**:
 
-Beyin seçimi uygulamanın geri kalanını değiştirmez: oturum, pano ve sohbet aynı çalışır.
+- **Claude API:** Uses your own Anthropic API key (stored encrypted on your Mac). Supports Claude Opus, Sonnet, and Haiku models with streaming SSE responses and usage tracking.
+- **OpenAI API:** Uses your own OpenAI API key with any configurable model ID (default `gpt-6-astra`) via the Chat Completions streaming API.
+- **DeepSeek API:** Uses your own DeepSeek API key via the OpenAI-compatible client; fetches available models from `/models` (default `deepseek-chat`) and tracks cache hits & estimated cost. Text-only (no images sent).
+- **Claude Subscription (Claude Code CLI):** Uses your signed-in official `claude` CLI directly against your Claude subscription — Ghostlens never reads, stores, or copies your auth session. Runs in lightweight mode (`--tools ""`, MCP/history disabled) and keeps a warm persistent session per watch window so follow-up answers stream faster. Can be installed and connected right from Settings.
+- **ChatGPT Subscription (OpenAI Codex CLI):** Uses your signed-in official `codex` CLI (or the CLI bundled with the ChatGPT desktop app) directly against your ChatGPT subscription, including image support. Can be installed and connected right from Settings.
 
-## Hız
+## Installation
 
-Her istekte başlangıçtan **ilk kelimeye** (ilk metin parçasına) kadar geçen süre ölçülür ve
-`~/Library/Logs/EkranAsistani.log` dosyasına şu biçimde yazılır:
+### Quick Install (macOS 14+ · Apple Silicon)
 
-```
-ilk kelime: Claude aboneliği claude-opus-5-5 812 ms (soru, sıcak)
-```
-
-Parantez içi isteğin türünü (`soru` / `otomatik`) ve durumunu (`soğuk` / `sıcak`) söyler.
-Soğuk, süreç ya da bağlantı yeni başladı demektir; sıcak, süreç önceden ısıtıldı ya da
-önceki turdan hazır bekliyor demektir. Ölçüm tüm beyinlerde yapılır ve son 20 ölçüm bellekte
-tutulur. Ölçüm için ek ağ
-çağrısı yapılmaz.
-
-Mac'te karşılaştırmak için:
-
-1. Ayarlar › Yapay Zekâ'dan **Claude API**'yi seç, birkaç soru sor. Log'daki `soru` satırları
-   API yolunun soğuk ve sıcak sürelerini verir.
-2. **Claude aboneliği**ne geç, ⌘⇧2 ile alan seç (süreç arka planda ısıtılır), sorunu sor. Süreç
-   ısındıysa satır `sıcak` yazar; hemen ikinci soruyu sor, ilk kelimenin daha erken geldiğini gör.
-3. Aynı soruları iki modda sorup `ilk kelime` satırlarındaki ms değerlerini karşılaştır.
-   Soğuk değeri görmek için uygulamayı yeniden başlatıp ısıtma tamamlanmadan sor.
-
-ChatGPT aboneliği (Codex) kalıcı oturumun dışında: `codex exec` her soruda tek seferlik çalışır
-ve yanıt parçalar hâlinde değil, tek seferde gelir.
-
-### Claude Code oturumu
-
-Abonelik yolu CLI'ı "hafif mod"da çalıştırır: araçlar (`--tools ""`), MCP ayarları, oturum
-kalıcılığı ve eğik çizgi komutları kapalıdır; izin istemez. Süreç oturum boyunca açık kalır ve
-her soru aynı stdin'e tek satır olarak yazılır; CLI kendi geçmişini hatırlar, Ghostlens eski
-sohbeti yeniden göndermez. Sistem istemi (kalıcı talimat, izleme durumu) ya da model değişirse
-süreç yeniden başlatılır. Durdurma, 120 saniyelik zaman aşımı, Bitir, sohbeti temizleme,
-Ayarlar'da beyin değiştirme ve uygulamadan çıkış süreci sonlandırır; geçici çalışma klasörü de
-silinir. Süreç beklenmedik şekilde biterse yanıt tek seferlik yola düşer ve sonraki istek yeni
-süreç başlatır.
-
-## Kurulum
-
-### Hızlı kurulum (macOS Apple Silicon · macOS 14+)
+Run the one-line installer in Terminal (installs to `/Applications/Ghostlens.app` without browser quarantine warnings):
 
 ```bash
 curl -fsSL https://ghostlens.fulcrax.com/install.sh | bash
 ```
 
-Alternatif olarak [Releases](https://github.com/arifferarslan/ghostlens/releases) sayfasından `Ghostlens.dmg` dosyasını indirebilir veya doğrudan kaynak koddan derleyebilirsin:
+Or download `Ghostlens.dmg` directly from the [GitHub Releases](https://github.com/arifferarslan/ghostlens/releases) page.
 
-### Kaynak koddan derleme
+### Build from Source
 
-Gereksinimler: macOS 14+ (Apple Silicon), Xcode / Swift 6+.
+**Requirements:** macOS 14+ (Apple Silicon), Xcode 16+ / Swift 6+.
 
 ```bash
+git clone https://github.com/arifferarslan/ghostlens.git
+cd ghostlens
 ./scripts/build-app.sh
 open "build/Ghostlens.app"
 ```
 
-1. Açılış rehberinde veya Ayarlar › Beyin'de **İzin ver**'e bas ve listede Ghostlens'i aç (Erişilebilirlik).
-2. Seçtiğin beynin anahtarını (Claude, OpenAI ya da DeepSeek) gir ve **Kaydet ve test et**'e bas — ya da Claude Code / Codex CLI'ı uygulama içinden tek tıkla bağla.
-3. Kendi yerel derlemeni yeniden aldığında macOS erişilebilirlik izni listede açık görünse bile yenilenmeyebilir. Böyle olursa izni sıfırlayıp yeniden ver:
+1. Follow the in-panel setup card (or open **Settings › Vision**) to grant **Accessibility** permission to Ghostlens.
+2. Connect your **Claude** or **ChatGPT** subscription in Settings, or enter an **Anthropic / OpenAI / DeepSeek** API key and click **Save & Test**.
+3. If macOS Accessibility stops responding after rebuilding locally with an ad-hoc signature, reset and re-grant the permission:
 
 ```bash
 tccutil reset Accessibility com.arifferarslan.ekranasistani
 ```
 
-## Nasıl çalışır
+## Architecture
 
-| Dosya | Görev |
+Ghostlens is a lightweight, zero-Electron, pure Swift + SwiftUI macOS app.
+
+| File | Responsibility |
 |---|---|
-| `main.swift` | Menü çubuğu simgesi, global kısayollar, izin akışı, Düzen menüsü |
-| `RegionSelector.swift` | Alan seçici ve izlenen alanın çerçevesi |
-| `ScreenReader.swift` | Erişilebilirlik API'siyle alandaki yazıları okuma |
-| `ClipboardWatcher.swift` | Panoya alınan görüntü ve metinleri yakalama (parola yöneticilerini atlar) |
-| `ScreenCapturer.swift` | İsteğe bağlı ekran görüntüsü yöntemi (ScreenCaptureKit) |
-| `Assistant.swift` | Oturum, sohbet geçmişi, kalıcı talimat, izleme döngüsü |
-| `ClaudeClient.swift` | Claude Messages API (ham HTTP, SSE akışı), bağlantı testi |
-| `ClaudeCodeSession.swift` | Claude Code sürecini oturum boyunca sıcak tutan kalıcı süreç, ısıtma ve kapatma |
-| `ClaudeCodeClient.swift` | CLI'ı tek seferlik çalıştırma (abonelik yedeği), ortak CLI yardımcıları |
-| `CodexClient.swift` | Codex CLI'ı abonelikle başsız çalıştırma, JSON olay akışı, geçici çalışma klasörü |
-| `OpenAIClient.swift` | OpenAI uyumlu Chat Completions API (ham HTTP, SSE akışı), mesaj çevirisi, model listesi, bağlantı testi; OpenAI ve DeepSeek tarafından paylaşılır |
-| `PanelController.swift`, `ChatView.swift` | Her zaman üstte duran, buzlu cam panel |
-| `SettingsView.swift`, `Settings.swift` | Sekmeli ayarlar, yerel şifreli depo |
+| `main.swift` | Menu bar status item, global hotkeys, onboarding & permission flow, Edit menu |
+| `RegionSelector.swift` | Screen region picker and dashed overlay frame |
+| `ScreenReader.swift` | Accessibility API text extraction (native apps, browsers, Electron, Terminal, PDFs) |
+| `ClipboardWatcher.swift` | Monitors clipboard images/text while skipping concealed password-manager entries |
+| `ScreenCapturer.swift` | Optional ScreenCaptureKit screenshot capture |
+| `Assistant.swift` | Watch session, chat history, standing instructions, auto-watch debounce loop |
+| `ClaudeClient.swift` | Direct Anthropic Messages API client (raw HTTP + SSE streaming) |
+| `ClaudeCodeSession.swift` | Persistent warm Claude Code CLI session manager |
+| `ClaudeCodeClient.swift` | One-shot Claude Code CLI fallback and shared CLI helpers |
+| `CodexClient.swift` | Headless OpenAI Codex CLI client with image attachment support |
+| `CLISetup.swift` | In-app installation, OAuth login launch, and health checks for Claude & Codex CLIs |
+| `OpenAIClient.swift` | OpenAI-compatible Chat Completions streaming client (shared by OpenAI & DeepSeek) |
+| `PanelController.swift`, `ChatView.swift` | Always-on-top frosted-glass panel excluded from screen sharing |
+| `SettingsView.swift`, `Settings.swift`, `DeviceBoundStore.swift` | Tabbed settings UI and device-bound local encrypted key storage |
+| `UpdateService.swift`, `UpdatePolicy.swift` | Sparkle 2 EdDSA-verified in-app update integration |
 
-Maliyeti düşük tutmak için:
-- Ekran yalnızca değişip durulduğunda analiz edilir.
-- İki otomatik analiz arasında en az bekleme süresi vardır (varsayılan 6 sn).
-- Geçmişte yalnızca son 2 ekran gözlemi tam tutulur. Okunan metin 12.000 karakterle, görüntülerin uzun kenarı 1568 pikselle sınırlıdır.
-- Otomatik analizler `effort: low`, sorular `effort: medium` ile çalışır.
+**Cost & Latency Controls:**
+- Auto-watch only triggers after on-screen content changes and settles, with a configurable cooldown (default 6s).
+- Only the last 2 full screen snapshots are retained in conversation history; extracted text is capped at 12,000 characters and images at 1,568 px on the long edge.
+- First-token latency (cold vs. warm) is measured locally in memory with zero extra network calls.
 
-Claude API'de varsayılan model Claude Opus 5.5'tir. Ayarlardan Sonnet 5.5 ya da Haiku 5.5 seçilebilir.
-OpenAI API seçiliyken varsayılan model `gpt-6-astra`; Ayarlar'daki metin alanından değiştirilebilir.
-DeepSeek API seçiliyken model listesi `/models`ten alınır; varsayılan model `deepseek-chat`tir.
-Opus ve Sonnet'te, güvenlik reddi durumunda isteği uygun bir modele devreden sunucu tarafı yedek (`fallbacks: "default"`) açıktır.
-ChatGPT aboneliği seçiliyken model seçimi kullanılmaz; Codex kendi varsayılan modelini kullanır.
+## Privacy & Security
 
-## Gizlilik ve güvenlik
+- **Zero proxy servers:** Extracted screen text and images are sent directly from your Mac to the AI provider you select.
+- **Local device-bound encryption:** API keys are stored in `~/Library/Application Support/com.arifferarslan.ekranasistani/` in an AES-GCM encrypted file (`0600`, excluded from backups) keyed via HKDF from your Mac's `IOPlatformUUID` — avoiding repetitive macOS Keychain prompts on unsigned/ad-hoc builds while preventing cross-machine copying.
+- **Password manager protection:** `ClipboardWatcher` automatically ignores concealed/transient clipboard items (`org.nspasteboard.ConcealedType`, etc.).
+- **Clean release builds:** Diagnostic logging (`Log`) and test hooks are compiled out of release builds (`#if DEBUG` only).
 
-- **Aracı sunucu yok:** Ekrandan okunan metin veya görüntüler yalnızca doğrudan senin seçtiğin yapay zekâ sağlayıcısına (Anthropic, OpenAI veya DeepSeek) gönderilir.
-- **Yerel şifreli anahtar deposu:** API anahtarları (`DeviceBoundStore.swift`) Keychain izin döngüsü oluşturmadan `Application Support` altındaki cihaza bağlı şifreli dosyada (AES-GCM, `IOPlatformUUID` tabanlı HKDF, `0600` izinli ve yedek dışı) tutulur. Dosya başka bir Mac'e kopyalanırsa açılmaz, oynanırsa reddedilir.
-- **Parola yöneticisi koruması:** `ClipboardWatcher`, 1Password/Bitwarden/Keychain gibi parola yöneticilerinin gizli pano işaretlerini (`org.nspasteboard.ConcealedType` vb.) otomatik olarak atlar.
-- **Geliştirici günlükleri ve test kancaları:** `Log` yazımı ve test amaçlı bildirim dinleyicileri yalnızca `#if DEBUG` derlemelerinde aktiftir; dağıtım paketlerinde kapalıdır.
+To report a security vulnerability privately, please see [SECURITY.md](SECURITY.md).
 
-Güvenlik açıklarını bildirmek için [SECURITY.md](SECURITY.md) dosyasına bakabilirsin.
+## Contributing
 
-## Katkıda bulunma
+Bug reports, feature ideas, translations, and pull requests are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and PR guidelines.
 
-Hata bildirimleri, özellik önerileri ve Pull Request'ler memnuniyetle karşılanır. Kurulum, test komutları ve PR akışı için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına göz at.
+## Roadmap
 
-## Lisans
+- Voice input inside the panel (macOS Speech framework)
+- Exportable session history & notes
+- Local model support (Ollama)
 
-Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır. Üçüncü parti bileşen bildirimleri için [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dosyasına bakabilirsin.
+## License
 
-## Sonraki adımlar
-
-- Uygulama içinde sesli soru sorma (Speech framework, tr-TR)
-- Oturum geçmişini kaydetme ve öğrenilen İngilizce kelimeleri ikinci beyne aktarma
-- Yerel model (Ollama) seçeneği
+Licensed under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party open-source attribution.
