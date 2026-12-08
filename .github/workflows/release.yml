@@ -1,0 +1,55 @@
+name: Sürüm (GitHub Release)
+
+# v0.2.6 gibi bir etiket push edilince:
+#   1) etiket main üzerinde mi, 2) appcast/zip/DMG etiketteki sürümü mü gösteriyor (DMG içi dahil),
+#   3) canlı site bu sürümü mü sunuyor  →  hepsi tutarsa GitHub Release'i DMG + zip + appcast ile oluşturur.
+# İmzalama (Sparkle EdDSA özel anahtarı) YERELDE scripts/release.sh ile yapılır; bu iş anahtar görmez.
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: GitHub Release
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Etiket main üzerinde mi
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
+            || { echo "::error::$GITHUB_REF_NAME main'de olmayan bir commit'i gösteriyor. Önce PR ile birleştir."; exit 1; }
+      - name: Yayın dosyaları etiketle aynı sürüm mü
+        run: scripts/check-release-consistency.sh --expect "${GITHUB_REF_NAME#v}"
+      - name: Canlı site bu sürümü mü sunuyor
+        run: scripts/verify-live.sh --site-only
+      - name: GitHub Release oluştur
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VER="${GITHUB_REF_NAME#v}"
+          NOTES="docs/surum-notlari/$VER.md"
+          [[ -f "$NOTES" ]] || { echo "::error::$NOTES yok"; exit 1; }
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "::error::$GITHUB_REF_NAME için Release zaten var; elle incele (üzerine yazılmaz)."; exit 1
+          fi
+          cp site/public/downloads/Ghostlens.dmg "$RUNNER_TEMP/Ghostlens-$VER.dmg"
+          gh release create "$GITHUB_REF_NAME" \
+            --title "Ghostlens $GITHUB_REF_NAME" \
+            --notes-file "$NOTES" \
+            --verify-tag \
+            "$RUNNER_TEMP/Ghostlens-$VER.dmg" \
+            site/public/updates/Ghostlens-*.zip \
+            site/public/updates/appcast.xml

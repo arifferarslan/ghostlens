@@ -1,0 +1,189 @@
+@startuml pilot-access-and-updates
+title Ghostlens pilot erişimi ve güncellemeleri
+
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam ParticipantPadding 12
+skinparam BoxPadding 8
+
+actor "Yönetici\n(CLI)" as Admin
+participant "Pilot uygulaması\n(Swift — GH-20/B)" as App
+participant "Keychain\n(ThisDeviceOnly)" as Keychain
+participant "Cloudflare Worker\n(GH-20/A)" as Worker
+database "KV\nPILOT_ACCESS" as KV
+participant "Durable Object\nPILOT_COORDINATOR\n(tek örnek: pilot)" as DO
+participant "SIGNING_KEY\n(Ed25519, secret)" as SigningKey
+
+note over KV, DO
+  Yetkili güvenlik durumu DO depolamasındadır.
+  KV yalnızca yedek/panel kopyasıdır ve
+  güvenlik kararlarında okunmaz.
+end note
+
+== Token oluşturma (yalnız yönetici) ==
+Admin -> Worker : POST /admin/tokens\nAuthorization: Bearer $ADMIN_TOKEN
+activate Worker
+Worker -> Worker : açık token üret\nSHA-256 özetini al
+Worker -> DO : createToken(hash, kayıt)
+activate DO
+DO -> DO : token:<sha256> =\n{id, status:active, created_at,\nexpires_at?, note?}\ntoken-id:<id> = <sha256>\n(yetkili kayıt)
+DO -> KV : yedek kopyayı yaz (en iyi çaba)
+deactivate DO
+Worker --> Admin : 201 {id, token, ...}\n(açık token YALNIZ bu yanıtta)
+deactivate Worker
+note right of Admin
+  Açık token KV'ye yazılmaz.
+  Kaybolursa yeni token üretilir;
+  mevcut token kurtarılamaz.
+end note
+
+== Kayıt (cihaz bağlama) ==
+App -> Worker : POST /v1/enroll\n{token, device_pubkey}
+activate Worker
+Worker -> DO : enroll(token_hash, pubkey, fingerprint)
+activate DO
+note right of DO
+  blockConcurrencyWhile: aynı token'a
+  eşzamanlı iki kayıt sıraya girer.
+end note
+DO -> DO : token:<sha256(token)> oku\n(yetkili DO depolaması; yoksa eski\nKV kopyası bir kez DO'ya taşınır)
+alt token yok / iptal / süresi geçmiş
+  DO --> Worker : hata
+  Worker --> App : 401 invalid_token\nveya 403 token_revoked / token_expired
+else token başka cihaza bağlı
+  DO --> Worker : device_already_bound
+  Worker --> App : 409 device_already_bound
+else boş veya aynı cihaz
+  DO -> DO : device_pubkey, device_fingerprint,\nbound_at yaz (koşullu, atomik)
+  DO -> KV : yedek kopyayı güncelle (en iyi çaba)
+  DO --> Worker : bağlı
+  Worker --> App : 200 {token_id, device_fingerprint, bound_at}
+end
+deactivate DO
+deactivate Worker
+
+== Tek kullanımlık challenge ==
+App -> Worker : POST /v1/challenge\n{token, device_pubkey}
+activate Worker
+Worker -> DO : challenge(token_hash, pubkey)
+activate DO
+DO -> DO : token kaydını oku (yetkili) ve\ncihazı doğrula
+DO -> DO : nonce:<değer> =\n{token_hash, device_pubkey, expires_at}\n(120 sn, DO depolaması)
+DO -> DO : süre dolunca çalışacak\ntemizlik alarmını kur
+DO --> Worker : nonce
+deactivate DO
+Worker --> App : 200 {nonce, expires_in: 120}
+deactivate Worker
+
+== Cihaz imzası ve erişim belgesi ==
+App -> App : nonce'u Ed25519 özel anahtarıyla imzala
+App -> Worker : POST /v1/verify\n{nonce, signature, build_id?, ttl_seconds?}
+activate Worker
+Worker -> DO : prepareVerify(nonce, signature)
+activate DO
+DO -> DO : nonce oku (süre denetimi)
+alt nonce yok / daha önce tüketilmiş
+  DO --> Worker : nonce_not_found
+  Worker --> App : 401 nonce_not_found
+else imza geçersiz
+  DO --> Worker : invalid_signature
+  Worker --> App : 401 invalid_signature
+else token iptal / süresi geçmiş / cihaz değişmiş
+  DO --> Worker : hata
+  Worker --> App : 403 token_revoked /\ntoken_expired / device_mismatch
+else geçerli
+  DO --> Worker : token bilgisi
+  Worker -> SigningKey : belgeyi imzala\n(sub, device_fingerprint, build_id?,\nissued_at, expires_at)
+  Worker -> DO : consumeNonce(nonce)
+  DO -> DO : nonce'u atomik sil (transaction)
+  alt başka istek önce tüketti
+    DO --> Worker : consumed:false
+    Worker --> App : 401 nonce_not_found
+  else tüketildi
+    DO -> DO : seen:<sha256> = now\n(token kaydı yazılmaz; KV'ye yazılmaz)
+    DO --> Worker : consumed:true
+    Worker --> App : 200 {document, signed_payload,\nsignature, alg:"Ed25519", expires_in}
+  end
+end
+deactivate DO
+deactivate Worker
+note right of Worker
+  Belge ömrü en fazla 24 saattir.
+  İmza, signed_payload byte'ları
+  üzerindedir (UTF-8 JSON).
+end note
+
+== Uygulama tarafı: cihaz anahtarı, belge ve guard (GH-20/B) ==
+App -> Keychain : ilk girişte Ed25519 cihaz anahtarı yaz
+alt Keychain yazımı başarısız
+  App -> App : enroll HİÇ denenmez\n(sonraki açılışta anahtar değişip\nMac reddedilmesin) → denied
+else yazıldı
+  App -> Worker : enroll → challenge → verify (yukarıdaki akış)
+  Worker --> App : imzalı belge
+  App -> App : belgeyi sabitlenmiş SIGNING_KEY açık\nanahtarıyla doğrula: imza, cihaz parmak izi,\nsüre (≤ 24 sa), issued_at sapması
+  App -> Keychain : token ve imzalı belgeyi sakla\n(açık özel anahtar/imza anahtarı pakette yok)
+end
+note right of App
+  AccessGuard: alan seçme, izleme başlangıcı,
+  soru, hızlı soru, pano yorumu ve otomatik izleme
+  her seferinde bellekteki belgenin süresine bakar
+  (ağsız). Yetki yoksa token ekranı açılır.
+  AI istekleri Worker'dan geçmez.
+end note
+loop belge süresinin %80'inde (en geç 1 saatte bir)
+  App -> Worker : yeniden doğrula (açılışta da aynı)
+  alt Worker erişilemez (ağ / 5xx)
+    App -> App : süresi dolmamış yetkiyi koru\n(durum "kontrol ediliyor" olmaz);\nsüre dolunca kapat
+  else açık ret (iptal, cihaz uyuşmazlığı…)
+    App -> Keychain : önbellek belgeyi sil
+    App -> App : erişimi kapat → denied
+  else başarılı
+    App -> App : yeni belgeyle devam
+  end
+end
+
+== Yönetim: listeleme, iptal, cihaz sıfırlama ==
+Admin -> Worker : GET /admin/tokens
+Worker -> DO : snapshot() — yetkili token ve seen: kayıtları
+DO --> Worker : kayıtlar
+Worker -> KV : token: önekiyle listele\n(yedek kopya; hata toleranslı)
+Worker --> Admin : birleşik liste [{id, token_hash, status,\nlast_seen_at, device_bound, ...}]
+note right of Worker
+  DO kayıtları KV görünümünün üzerine
+  yazılır. KV okunamazsa liste yalnızca
+  DO kayıtlarıyla döner; 500 olmaz.
+end note
+
+Admin -> Worker : POST /admin/tokens/:id/revoke
+Worker -> DO : revokeToken(id)
+DO -> DO : status = revoked, revoked_at\n(yetkili kayıt)
+DO -> KV : yedek kopyayı güncelle (en iyi çaba)
+Worker --> Admin : {id, status:"revoked"}
+note right of DO
+  İptal, DO içinde kayıt/sıfırlama ile
+  sıraya girer. Doğrulama token kaydını
+  yeniden yazmadığı için (yalnız seen:)
+  iptal geri alınamaz.
+end note
+
+Admin -> Worker : POST /admin/tokens/:id/reset-device
+Worker -> DO : resetDevice(id)
+DO -> DO : device_pubkey, device_fingerprint,\nbound_at sil (yetkili kayıt)
+DO -> KV : yedek kopyayı güncelle (en iyi çaba)
+Worker --> Admin : {id, device_bound:false}
+note right of Admin
+  Sıfırlamadan sonra aynı token ile
+  yeni cihaz kaydolabilir.
+end note
+
+== Güncelleme akışı (sonraki dilim) ==
+' GH-20/B ve sonrası: imzalı erişim belgesiyle sürüm/artefakt
+' dağıtımı burada ele alınacak. Bu dilimde yalnız erişim doğrulaması var.
+App -> Worker : (sonraki dilim) imzalı belgeyle güncelleme isteği
+Worker --> App : (sonraki dilim) sürüm bilgisi / artefakt
+note over App, Worker
+  Güncelleme dağıtımı bu dilimin kapsamı dışında.
+  Belge tüketicisi (Swift) yukarıdaki istemci bölümünde.
+end note
+
+@enduml

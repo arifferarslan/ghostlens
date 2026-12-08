@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghostlens — Sürüm Notları</title>
+<meta name="description" content="Ghostlens macOS uygulaması için sürüm geçmişi ve yama notları.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .release-list { display: flex; flex-direction: column; gap: 18px; max-width: 780px; margin: 0 auto; }
+  .release-card { padding: 24px 26px; border-radius: 18px; background: rgba(13, 18, 54, 0.72); border: 1px solid rgba(160, 170, 255, 0.16); }
+  .release-card.latest { border-color: rgba(98, 214, 255, 0.36); box-shadow: 0 12px 40px rgba(4, 6, 26, 0.45); }
+  .release-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .release-ver { display: inline-flex; align-items: center; gap: 10px; }
+  .release-ver h2 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+  .release-date { font-size: 13px; color: var(--mute, #9aa2d1); }
+  .release-notes { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; line-height: 1.55; color: rgba(241, 242, 255, 0.88); }
+  .release-notes li::marker { color: #62d6ff; }
+</style>
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="30" height="30" decoding="async"><b>Ghostlens</b></a>
+  <nav class="nav-links" aria-label="Sayfa bağlantıları" data-i18n-aria="nav.aria">
+    <a href="index.html" data-i18n="nav.home">Ana sayfa</a>
+    <a href="ayarlar.html" data-i18n="nav.settings">Ayarlar Rehberi</a>
+  </nav>
+  <div class="nav-actions">
+    <button type="button" class="lang-toggle" id="langToggle" aria-label="Dili değiştir / Switch language">
+      <span data-lang-opt="tr" class="active">TR</span><span class="sep" aria-hidden="true">|</span><span data-lang-opt="en">EN</span>
+    </button>
+    <a class="btn-ghost btn-sm" href="https://github.com/arifferarslan/ghostlens" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-sm" href="index.html#kurulum" data-i18n="nav.download">Kur</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="docs-hero">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap docs-hero-inner">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Sürüm Geçmişi · macOS</p>
+      <h1 data-i18n-html="hero.h1">Sürüm <span class="accent">Notları</span></h1>
+      <p class="lead" data-i18n="hero.lead">Her yeni sürüm uygulama içinden otomatik bildirilir. Tüm değişiklikleri buradan takip edebilirsin.</p>
+    </div>
+  </section>
+
+  <section class="docs-section wrap">
+    <div class="release-list">
+
+      <article class="release-card latest">
+        <div class="release-head">
+          <div class="release-ver">
+            <h2>v0.2.5</h2>
+            <span class="setting-badge badge-cyan" data-i18n="badge.latest">En Güncel</span>
+          </div>
+          <span class="release-date" data-i18n="r025.date">8 Aralık 2026 · build 7</span>
+        </div>
+        <ul class="release-notes">
+          <li data-i18n="r025.1">Yeni: Ghostlens'e Yön Ver. Sıradaki özelliği sen belirle; önerini ya da hata bildirimini uygulamanın içinden gönder, GitHub hesabı gerekmez. Öneri açık bir GitHub kaydına dönüşür ve sürüm planına girer.</li>
+          <li data-i18n="r025.2">Hata bildirirken form örnekleri hataya göre değişir; gönderimden sonra önerinin kayıt numarası gösterilir.</li>
+          <li data-i18n="r025.3">Chrome'da ilk okumada yalnız sayfa başlığı gelirse Ghostlens içeriği kendiliğinden yeniden okur.</li>
+        </ul>
+      </article>
+
+      <article class="release-card">
+        <div class="release-head">
+          <div class="release-ver">
+            <h2>v0.2.4</h2>
+          </div>
+          <span class="release-date" data-i18n="r024.date">3 Aralık 2026 · build 6</span>
+        </div>
+        <ul class="release-notes">
+          <li data-i18n="r024.1">Abonelik beyinlerinde (Claude Code / Codex) yanıtların CLI üzerinden çalıştığı için doğrudan API'ye göre birkaç saniye daha geç başlayabileceği kısa bir notla eklendi.</li>
+          <li data-i18n="r024.2">Gizlilik sekmesine ve Gizli rozetine hızlı doğrulama ipucu eklendi: panel açıkken ⌘⇧3 ile ekran görüntüsü alarak görünmezliği anında test edebilirsin.</li>
+          <li data-i18n="r024.3">Erişilebilirlik izni açılırken Ghostlens'in Sistem Ayarları listesinde kendiliğinden görünmesi için kısa zamanlama iyileştirmesi yapıldı.</li>
+          <li data-i18n="r024.4">Ayarlar › Hakkında ekranına Sürüm Notları bağlantısı eklendi.</li>
+        </ul>
+      </article>
+
+      <article class="release-card">
+        <div class="release-head">
+          <div class="release-ver">
+            <h2>v0.2.3</h2>
+          </div>
+          <span class="release-date" data-i18n="r023.date">3 Aralık 2026 · build 5</span>
+        </div>
+        <ul class="release-notes">
+          <li data-i18n="r023.1">ChatGPT aboneliğine (Codex CLI) tam görsel desteği eklendi — artık hem Claude hem ChatGPT aboneliğinde ekran görüntüsü ve ⌃⌘⇧4 pano görselleri yorumlanabilir.</li>
+          <li data-i18n="r023.2">Erişilebilirlik izni verilirken önceki sürümlerden kalan eski TCC kayıtları artık otomatik temizlenir.</li>
+          <li data-i18n="r023.3">İlk açılış akışı sadeleştirildi: ayrı kurulum penceresi kaldırıldı, eksik adımlar ana panelin içinde tek sakin kartta gösterilir.</li>
+          <li data-i18n="r023.4">Ayarlar › Genel sekmesine doğrudan "Güncellemeleri Denetle" düğmesi eklendi.</li>
+        </ul>
+      </article>
+
+      <article class="release-card">
+        <div class="release-head">
+          <div class="release-ver">
+            <h2>v0.2.2</h2>
+          </div>
+          <span class="release-date" data-i18n="r022.date">3 Aralık 2026 · build 4</span>
+        </div>
+        <ul class="release-notes">
+          <li data-i18n="r022.1">Başka Mac'lerde Erişilebilirlik izninin tanınmamasına yol açan imza sorunu giderildi (standart ad-hoc imza + Sparkle EdDSA doğrulaması).</li>
+          <li data-i18n="r022.2">Otomatik güncelleme artık uygulama açılışında ve saatlik aralıklarla sessizce denetlenir; panelin ⋯ menüsü ve Hakkında sekmesine "Güncellemeleri Denetle" eklendi.</li>
+          <li data-i18n="r022.3">İzin durumu canlı takip edilerek Sistem Ayarları'nda açıldığı an otomatik güncellenir.</li>
+        </ul>
+      </article>
+
+      <article class="release-card">
+        <div class="release-head">
+          <div class="release-ver">
+            <h2>v0.2.1</h2>
+          </div>
+          <span class="release-date" data-i18n="r021.date">3 Aralık 2026 · build 3</span>
+        </div>
+        <ul class="release-notes">
+          <li data-i18n="r021.1">Claude Code ve Codex CLI için uygulama içi tek tıkla "Kur ve bağlan" akışı eklendi — Terminal açmadan kurulum, tarayıcıda giriş ve otomatik bağlantı testi yapılır.</li>
+          <li data-i18n="r021.2">Codex CLI giriş sayfası doğrudan Ghostlens tarafından tarayıcıda açılır.</li>
+        </ul>
+      </article>
+
+      <article class="release-card">
+        <div class="release-head">
+          <div class="release-ver">
+            <h2>v0.2.0</h2>
+          </div>
+          <span class="release-date" data-i18n="r020.date">2 Aralık 2026 · build 2</span>
+        </div>
+        <ul class="release-notes">
+          <li data-i18n="r020.1">Sparkle 2 tabanlı EdDSA imzalı uygulama içi otomatik güncelleme sistemi bağlandı.</li>
+          <li data-i18n="r020.2">Tek satır Terminal kurulum betiğine (install.sh) yedek indirme adresi ve DMG bütünlük kontrolü eklendi.</li>
+        </ul>
+      </article>
+
+      <article class="release-card">
+        <div class="release-head">
+          <div class="release-ver">
+            <h2>v0.1.0</h2>
+          </div>
+          <span class="release-date" data-i18n="r010.date">İlk Açık Kaynak Sürüm (MIT)</span>
+        </div>
+        <ul class="release-notes">
+          <li data-i18n="r010.1">Ekran paylaşımında görünmeyen native macOS SwiftUI paneli, Metin + Pano (kayıt noktası olmadan Erişilebilirlik API) ve Ekran Görüntüsü modları.</li>
+          <li data-i18n="r010.2">Kalıcı talimat, otomatik izleme, pano görsel/metin yorumlama ve TR/EN arayüz desteği.</li>
+          <li data-i18n="r010.3">Claude API, OpenAI API, DeepSeek API, Claude aboneliği ve ChatGPT aboneliği desteği.</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <div class="docs-cta">
+      <a class="btn" href="index.html#kurulum" data-i18n="cta.download">Mac'e kur</a>
+      <a class="btn-ghost" href="index.html" data-i18n="cta.back">← Ana sayfaya dön</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><span data-i18n="foot.copy">Ghostlens · MIT Açık Kaynak ·</span> <a class="inline-link" href="index.html" data-i18n="nav.home">Ana sayfa</a> · <a class="inline-link" href="ayarlar.html" data-i18n="nav.settings">Ayarlar Rehberi</a> · <a class="inline-link" href="https://github.com/arifferarslan/ghostlens" target="_blank" rel="noopener">github.com/arifferarslan/ghostlens</a></footer>
+
+<script>
+const NOTES_I18N = {
+  tr: {
+    "meta.title": "Ghostlens — Sürüm Notları",
+    "nav.aria": "Sayfa bağlantıları",
+    "nav.home": "Ana sayfa",
+    "nav.settings": "Ayarlar Rehberi",
+    "nav.download": "Kur",
+    "hero.eyebrow": "Sürüm Geçmişi · macOS",
+    "hero.h1": "Sürüm <span class=\"accent\">Notları</span>",
+    "hero.lead": "Her yeni sürüm uygulama içinden otomatik bildirilir. Tüm değişiklikleri buradan takip edebilirsin.",
+    "badge.latest": "En Güncel",
+    "r025.date": "8 Aralık 2026 · build 7",
+    "r025.1": "Yeni: Ghostlens'e Yön Ver. Sıradaki özelliği sen belirle; önerini ya da hata bildirimini uygulamanın içinden gönder, GitHub hesabı gerekmez. Öneri açık bir GitHub kaydına dönüşür ve sürüm planına girer.",
+    "r025.2": "Hata bildirirken form örnekleri hataya göre değişir; gönderimden sonra önerinin kayıt numarası gösterilir.",
+    "r025.3": "Chrome'da ilk okumada yalnız sayfa başlığı gelirse Ghostlens içeriği kendiliğinden yeniden okur.",
+    "r024.date": "3 Aralık 2026 · build 6",
+    "r024.1": "Abonelik beyinlerinde (Claude Code / Codex) yanıtların CLI üzerinden çalıştığı için doğrudan API'ye göre birkaç saniye daha geç başlayabileceği kısa bir notla eklendi.",
+    "r024.2": "Gizlilik sekmesine ve Gizli rozetine hızlı doğrulama ipucu eklendi: panel açıkken ⌘⇧3 ile ekran görüntüsü alarak görünmezliği anında test edebilirsin.",
+    "r024.3": "Erişilebilirlik izni açılırken Ghostlens'in Sistem Ayarları listesinde kendiliğinden görünmesi için kısa zamanlama iyileştirmesi yapıldı.",
+    "r024.4": "Ayarlar › Hakkında ekranına Sürüm Notları bağlantısı eklendi.",
+    "r023.date": "3 Aralık 2026 · build 5",
+    "r023.1": "ChatGPT aboneliğine (Codex CLI) tam görsel desteği eklendi — artık hem Claude hem ChatGPT aboneliğinde ekran görüntüsü ve ⌃⌘⇧4 pano görselleri yorumlanabilir.",
+    "r023.2": "Erişilebilirlik izni verilirken önceki sürümlerden kalan eski TCC kayıtları artık otomatik temizlenir.",
+    "r023.3": "İlk açılış akışı sadeleştirildi: ayrı kurulum penceresi kaldırıldı, eksik adımlar ana panelin içinde tek sakin kartta gösterilir.",
+    "r023.4": "Ayarlar › Genel sekmesine doğrudan \"Güncellemeleri Denetle\" düğmesi eklendi.",
+    "r022.date": "3 Aralık 2026 · build 4",
+    "r022.1": "Başka Mac'lerde Erişilebilirlik izninin tanınmamasına yol açan imza sorunu giderildi (standart ad-hoc imza + Sparkle EdDSA doğrulaması).",
+    "r022.2": "Otomatik güncelleme artık uygulama açılışında ve saatlik aralıklarla sessizce denetlenir; panelin ⋯ menüsü ve Hakkında sekmesine \"Güncellemeleri Denetle\" eklendi.",
+    "r022.3": "İzin durumu canlı takip edilerek Sistem Ayarları'nda açıldığı an otomatik güncellenir.",
+    "r021.date": "3 Aralık 2026 · build 3",
+    "r021.1": "Claude Code ve Codex CLI için uygulama içi tek tıkla \"Kur ve bağlan\" akışı eklendi — Terminal açmadan kurulum, tarayıcıda giriş ve otomatik bağlantı testi yapılır.",
+    "r021.2": "Codex CLI giriş sayfası doğrudan Ghostlens tarafından tarayıcıda açılır.",
+    "r020.date": "2 Aralık 2026 · build 2",
+    "r020.1": "Sparkle 2 tabanlı EdDSA imzalı uygulama içi otomatik güncelleme sistemi bağlandı.",
+    "r020.2": "Tek satır Terminal kurulum betiğine (install.sh) yedek indirme adresi ve DMG bütünlük kontrolü eklendi.",
+    "r010.date": "İlk Açık Kaynak Sürüm (MIT)",
+    "r010.1": "Ekran paylaşımında görünmeyen native macOS SwiftUI paneli, Metin + Pano (kayıt noktası olmadan Erişilebilirlik API) ve Ekran Görüntüsü modları.",
+    "r010.2": "Kalıcı talimat, otomatik izleme, pano görsel/metin yorumlama ve TR/EN arayüz desteği.",
+    "r010.3": "Claude API, OpenAI API, DeepSeek API, Claude aboneliği ve ChatGPT aboneliği desteği.",
+    "cta.download": "Mac'e kur",
+    "cta.back": "← Ana sayfaya dön",
+    "foot.copy": "Ghostlens · MIT Açık Kaynak ·"
+  },
+  en: {
+    "meta.title": "Ghostlens — Release Notes",
+    "nav.aria": "Page links",
+    "nav.home": "Home",
+    "nav.settings": "Settings Guide",
+    "nav.download": "Install",
+    "hero.eyebrow": "Changelog · macOS",
+    "hero.h1": "Release <span class=\"accent\">Notes</span>",
+    "hero.lead": "Every new version is delivered automatically inside the app. Browse the full history below.",
+    "badge.latest": "Latest",
+    "r025.date": "Dec 8, 2026 · build 7",
+    "r025.1": "New: Shape Ghostlens. You decide what comes next: send an idea or bug report from inside the app, no GitHub account needed. Each suggestion becomes an open GitHub issue and enters the release plan.",
+    "r025.2": "Bug reports now get bug-specific examples in the form, and you see your suggestion's issue number after sending.",
+    "r025.3": "If Chrome returns only the page title on the first read, Ghostlens now reads the content again automatically.",
+    "r024.date": "Dec 3, 2026 · build 6",
+    "r024.1": "Added a brief note in subscription settings explaining that replies via CLI (Claude Code / Codex) can start a few seconds slower than direct API calls.",
+    "r024.2": "Added a quick stealth verification tip in Privacy settings and the Hidden badge: press ⌘⇧3 while the panel is open to confirm it doesn't appear in screenshots.",
+    "r024.3": "Smoothed Accessibility permission timing so Ghostlens automatically appears in the System Settings list right away.",
+    "r024.4": "Added a Release Notes shortcut in Settings › About.",
+    "r023.date": "Dec 3, 2026 · build 5",
+    "r023.1": "Added full image support for ChatGPT subscriptions (Codex CLI) — both Claude and ChatGPT plans now analyze screenshots and ⌃⌘⇧4 clipboard images.",
+    "r023.2": "Stale Accessibility TCC records from older versions are now automatically cleared when requesting permission.",
+    "r023.3": "Simplified first launch to a single calm setup card inside the main panel with no extra pop-up windows.",
+    "r023.4": "Added a direct \"Check for Updates\" button in Settings › General.",
+    "r022.date": "Dec 3, 2026 · build 4",
+    "r022.1": "Fixed code signing for cross-Mac Accessibility permissions (standard ad-hoc signing + Sparkle EdDSA verification).",
+    "r022.2": "Automatic updates now check quietly on launch and hourly; added \"Check for Updates\" to the panel ⋯ menu and About tab.",
+    "r022.3": "Live permission polling updates the UI automatically as soon as enabled in System Settings.",
+    "r021.date": "Dec 3, 2026 · build 3",
+    "r021.1": "Added one-click in-app \"Install & connect\" flow for Claude Code and Codex CLI — no Terminal needed.",
+    "r021.2": "Codex CLI sign-in page opens directly in the browser from Ghostlens.",
+    "r020.date": "Dec 2, 2026 · build 2",
+    "r020.1": "Added EdDSA-signed in-app automatic updates powered by Sparkle 2.",
+    "r020.2": "Added fallback download host and DMG integrity check to the one-line install script.",
+    "r010.date": "Initial Open-Source Release (MIT)",
+    "r010.1": "Stealth native macOS SwiftUI panel invisible to screen sharing, with Text + Clipboard (Accessibility API, no recording dot) and Screenshot modes.",
+    "r010.2": "Permanent instructions, auto-watch, clipboard image/text analysis, and TR/EN interface localization.",
+    "r010.3": "Support for Claude API, OpenAI API, DeepSeek API, Claude subscription, and ChatGPT subscription.",
+    "cta.download": "Install on Mac",
+    "cta.back": "← Back to home",
+    "foot.copy": "Ghostlens · MIT Open Source ·"
+  }
+};
+
+function readLang() {
+  try { return localStorage.getItem("ghostlens_lang") === "en" ? "en" : "tr"; }
+  catch (_) { return "tr"; }
+}
+function saveLang(lang) {
+  try { localStorage.setItem("ghostlens_lang", lang); } catch (_) {}
+}
+let lang = readLang();
+function applyNotesLang(l) {
+  const d = NOTES_I18N[l] || NOTES_I18N.tr;
+  document.documentElement.lang = l;
+  document.title = d["meta.title"];
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const k = el.getAttribute("data-i18n");
+    if (d[k] !== undefined) el.textContent = d[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const k = el.getAttribute("data-i18n-html");
+    if (d[k] !== undefined) el.innerHTML = d[k];
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const k = el.getAttribute("data-i18n-aria");
+    if (d[k] !== undefined) el.setAttribute("aria-label", d[k]);
+  });
+  document.querySelectorAll("[data-lang-opt]").forEach((opt) => {
+    opt.classList.toggle("active", opt.getAttribute("data-lang-opt") === l);
+  });
+}
+applyNotesLang(lang);
+document.getElementById("langToggle")?.addEventListener("click", () => {
+  lang = lang === "tr" ? "en" : "tr";
+  saveLang(lang);
+  applyNotesLang(lang);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+name: Worker yayını
+
+# main'e birleşen Worker/ değişikliklerini Cloudflare'e (ghostlens-pilot) yayınlar ve öneri ucunu doğrular.
+# Secret'lar (GITHUB_TOKEN, SIGNING_KEY, ADMIN_TOKEN…) Cloudflare'de durur; wrangler deploy onlara dokunmaz.
+# Gerekli secret'lar ("production" ortamında): CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+
+on:
+  push:
+    branches: ['main']
+    paths:
+      - 'Worker/**'
+      - '.github/workflows/deploy-worker.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: ghostlens-pilot
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://ghostlens-pilot.ghostlens-pilot-worker.workers.dev
+    defaults:
+      run:
+        working-directory: Worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Worker/package-lock.json
+      - run: npm ci
+      - name: Yayından önce test
+        run: |
+          npm run typecheck
+          npm test
+      - name: wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --message "${GITHUB_SHA::7} (Actions)"
+      - name: Canlı doğrulama (POST /v1/feedback {} → invalid_category)
+        working-directory: .
+        run: scripts/verify-live.sh --worker-only

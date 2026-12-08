@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghostlens — Arkanı kollayan görünmez Mac AI asistanın</title>
+<meta name="description" content="Arkanı kollayan görünmez bir yapay zekâ asistanı. Ekran kaydı açmaz, ekran paylaşımın temiz kalır, mevcut Claude ya da ChatGPT üyeliğinle çalışır. MIT açık kaynak.">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Ghostlens — You'll Never Walk Alone.">
+<meta property="og:description" content="Arkanı kollayan görünmez bir yapay zekâ asistanı. Ekran kaydı açmaz, ekran paylaşımın temiz kalır, mevcut Claude ya da ChatGPT üyeliğinle çalışır.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ghostlens — You'll Never Walk Alone.">
+<meta name="twitter:description" content="Ekran kaydı açmaz, ekran paylaşımın temiz kalır, kendi AI hesabınla çalışan açık kaynak Mac asistanı.">
+<meta name="twitter:image" content="img/og.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="img/icon.png" alt="" width="30" height="30" decoding="async"><b>Ghostlens</b></a>
+  <nav class="nav-links" aria-label="Sayfa içi bağlantılar" data-i18n-aria="nav.aria">
+    <a href="#neden" data-i18n="nav.why">Neden?</a>
+    <a href="#split" data-i18n="nav.ui">Gerçek arayüz</a>
+    <a href="#senaryolar" data-i18n="nav.scenarios">Senaryolar</a>
+    <a href="#farklar" data-i18n="nav.diff">Farkı</a>
+    <a href="ayarlar.html" data-i18n="nav.settings">Ayarlar Rehberi</a>
+    <a href="#kurulum" data-i18n="nav.install">Kurulum</a>
+  </nav>
+  <div class="nav-actions">
+    <button type="button" class="lang-toggle" id="langToggle" aria-label="Dili değiştir / Switch language">
+      <span data-lang-opt="tr" class="active">TR</span><span class="sep" aria-hidden="true">|</span><span data-lang-opt="en">EN</span>
+    </button>
+    <a class="btn-ghost btn-sm" href="https://github.com/arifferarslan/ghostlens" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-sm" href="#kurulum" data-i18n="nav.download">Kur</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Açılış -->
+  <section class="hero" id="hero">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-ghost" data-ghost aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="hero.eyebrow">MIT Açık Kaynak · macOS (Apple Silicon)</p>
+      <h1>
+        <span class="mask"><span data-i18n="hero.h1a">Arkanı kollayan</span></span>
+        <span class="mask"><span data-i18n="hero.h1b">görünmez bir yapay zekâ</span></span>
+        <span class="mask"><span class="accent" data-i18n="hero.h1c">asistanın olsa?</span></span>
+      </h1>
+      <div class="install-cmd install-cmd-hero" aria-label="Tek satır kurulum komutu" data-i18n-aria="cmd.aria">
+        <span class="install-cmd-label" data-i18n="hero.cmdLabel">Mac'e kur · Komutu kopyala, Terminal'e yapıştır, Enter'a bas</span>
+        <div class="install-cmd-row">
+          <code>curl -fsSL https://ghostlens.fulcrax.com/install.sh | bash</code>
+          <button type="button" class="install-copy" data-copy-cmd="curl -fsSL https://ghostlens.fulcrax.com/install.sh | bash" data-i18n="cmd.copy">Kopyala</button>
+        </div>
+        <span class="install-cmd-hint" data-i18n-html="cmd.hint">Terminal'i açmak için <kbd>⌘</kbd> + <kbd>Boşluk</kbd> → “Terminal” yaz → <kbd>Enter</kbd>. Uygulama otomatik kurulur ve açılır.</span>
+      </div>
+      <div class="cta" style="margin-top:22px">
+        <a class="btn-ghost" href="#kurulum" data-i18n="hero.ctaHow">Kurulum adımları</a>
+        <a class="btn-ghost" href="https://github.com/arifferarslan/ghostlens" target="_blank" rel="noopener" data-i18n="hero.ctaGithub">GitHub'da İncele</a>
+      </div>
+      <p class="req hero-req" data-i18n="hero.req">macOS 14+ · MIT Açık Kaynak · Ücretsiz</p>
+    </div>
+    <p class="vanish" aria-hidden="true" data-i18n="hero.vanish">Paylaşımda görünmez.</p>
+    <div class="scroll-hint" aria-hidden="true"><i></i></div>
+  </section>
+
+  <!-- 4 Temel Fark -->
+  <section class="pillars wrap" id="neden" aria-label="Temel avantajlar" data-i18n-aria="pillars.aria">
+    <div class="pillar-grid">
+      <article class="pillar-card" data-rev>
+        <span class="pillar-num">01</span>
+        <h3 data-i18n="pillars.c1.title">Kayıt uyarısı yok</h3>
+        <p data-i18n="pillars.c1.desc">Ekran kaydı izni açılmaz, menü çubuğunda kayıt noktası çıkmaz.</p>
+        <small class="ghost-hint"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C7.58 2 4 5.58 4 10v9.5c0 .65.74 1.02 1.26.63l2.11-1.58c.37-.28.88-.28 1.25 0l1.75 1.31c.37.28.89.28 1.26 0l1.75-1.31c.37-.28.88-.28 1.25 0l2.11 1.58c.52.39 1.26.02 1.26-.63V10c0-4.42-3.58-8-8-8zm-2.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg><span data-i18n="pillars.c1.hint">tespit edilemez</span></small>
+      </article>
+      <article class="pillar-card" data-rev>
+        <span class="pillar-num">02</span>
+        <h3 data-i18n="pillars.c2.title">Temiz paylaşım</h3>
+        <p data-i18n="pillars.c2.desc">Zoom, Meet ve Teams ekran paylaşımında görünmez.</p>
+      </article>
+      <article class="pillar-card" data-rev>
+        <span class="pillar-num">03</span>
+        <h3 data-i18n="pillars.c3.title">Ek ücret yok</h3>
+        <p data-i18n="pillars.c3.desc">Mevcut Claude / ChatGPT üyeliğinle ya da API anahtarınla doğrudan çalışır.</p>
+      </article>
+      <article class="pillar-card" data-rev>
+        <span class="pillar-num">04</span>
+        <h3 data-i18n="pillars.c4.title">%100 Açık Kaynak (MIT)</h3>
+        <p data-i18n="pillars.c4.desc">MIT lisansı; ne yaptığını GitHub'da satır satır gör.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- İki ekran: Gerçek macOS Ghostlens arayüzü -->
+  <section class="split" id="split">
+    <div class="captions">
+      <h2 class="cap cap-1" data-i18n-html="split.cap1">Aynı an.<br><em>İki farklı görünüm.</em></h2>
+      <h2 class="cap cap-2" data-i18n-html="split.cap2">Seçtiğin alanı izler,<br><em>içerik değiştikçe anında yanıtlar.</em></h2>
+      <h2 class="cap cap-3" data-i18n-html="split.cap3">Notların sende kalır.<br><em>Ekran paylaşımın tertemiz.</em></h2>
+    </div>
+    <div class="stage">
+      <figure class="screen you">
+        <figcaption><i class="dot cyan"></i><span data-i18n="split.youCap">Senin Mac ekranın (Gerçek Ghostlens paneli)</span></figcaption>
+        <div class="frame">
+          <div class="bar macbar">
+            <span class="mac-left"><b class="mac-apple" aria-hidden="true"></b><strong data-i18n="split.menuApp">Keynote</strong><span data-i18n="split.menuFile">Dosya</span><span data-i18n="split.menuView">Görünüm</span></span>
+            <span class="mac-right"><i class="no-rec" data-i18n="split.noRec">Kayıt uyarısı yok</i><span>14:22</span></span>
+          </div>
+          <div class="canvas">
+            <div class="slide-host"></div>
+            <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 11-7 1-4 7z"/></svg>
+            <!-- Gerçek SwiftUI ChatView.swift paneli -->
+            <aside class="gpanel real-panel">
+              <div class="rp-head">
+                <span class="rp-status"><i class="rp-dot"></i><b data-i18n="panel.watching">İzliyor</b></span>
+                <span class="rp-pill" data-i18n="panel.plan">Claude</span>
+                <span class="rp-pill rp-stop" data-i18n="panel.stop">Bitir</span>
+              </div>
+              <div class="rp-modes">
+                <span class="rp-chip on" data-i18n="panel.chipInst">Kalıcı talimat</span>
+                <span class="rp-chip on" data-i18n="panel.chipAuto">Otomatik izle</span>
+              </div>
+              <div class="rp-inst"><p data-i18n="panel.instPreview">Sunumumu takip et. Vurgulamam gereken ana noktayı ve gelebilecek zor bir soruya kısa cevabı hazır tut.</p><em data-i18n="panel.edit">Talimat</em></div>
+              <div class="rp-msgs">
+                <p class="q" data-words data-i18n="split.q">Değişiklik algılandı · Slayt 6</p>
+                <p class="a" data-words data-i18n="split.a">Vurgu: %18 daha az sepet terki doğrudan gelir artışı demek. Olası soru ("Eski kartlar ne olacak?"): "Kayıtlı kartlar kesintisiz yeni sisteme taşınıyor."</p>
+              </div>
+              <div class="rp-chips"><span data-i18n="panel.qTranslate">Çevir</span><span data-i18n="panel.qExplain">Açıkla</span><span data-i18n="panel.qWhat">Ne yapmalıyım?</span></div>
+              <div class="rp-input"><span data-i18n="panel.input">Sor… (Enter gönderir)</span><i>↑</i></div>
+            </aside>
+          </div>
+        </div>
+      </figure>
+      <figure class="screen them">
+        <figcaption><i class="dot red"></i><span data-i18n="split.themCap">Ekran paylaşımında görünen</span></figcaption>
+        <div class="frame">
+          <div class="bar call"><span class="live" data-i18n="split.live">Ekran paylaşılıyor</span><span class="tiles"><i>AK</i><i>ZD</i><i>ME</i><i>+4</i></span></div>
+          <div class="canvas">
+            <div class="slide-host"></div>
+            <div class="clean"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a18 18 0 0 1-3.2 3.9M6.5 6.6A18 18 0 0 0 2 12s4 7 10 7c1.8 0 3.4-.6 4.8-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span data-i18n="split.clean">Ekran paylaşımına düşmez</span></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <p class="fine" data-i18n="split.fine">Ghostlens paneli, seçim çerçevesi ve tüm pencereler macOS pencere katmanı sayesinde Zoom, Google Meet, Teams ve ekran kayıt araçlarına düşmez.</p>
+  </section>
+
+  <!-- Nasıl çalışır: dört adım, webinar yalnız bir örnek -->
+  <section class="realrec wrap" id="nasil-calisir">
+    <div class="section-head" data-rev>
+      <p class="eyebrow" data-i18n="how.eyebrow">Nasıl Çalışır · Bir Örnekle</p>
+      <h2 data-i18n-html="how.h2">Dört adım.<br><em>Webinar sadece bir örnek.</em></h2>
+      <p class="real-lead" data-i18n="how.lead">Aynı adımlar toplantıda, dokümanda, kodda ya da bir hata ekranında da işler.</p>
+    </div>
+    <div class="how-grid">
+      <ol class="how-steps" data-rev>
+        <li><b data-i18n="how.s1t">① Alanı seç</b><span data-i18n="how.s1d">⌘⇧2 ile ekranın bir bölümünü seç; Ghostlens yalnız orayı okur.</span></li>
+        <li><b data-i18n="how.s2t">② Talimatını ver</b><span data-i18n="how.s2d">Ne yapacağını bir kez yaz: “Soru gelirse Türkçe özetle, İngilizce cevap öner.”</span></li>
+        <li><b data-i18n="how.s3t">③ Okur ve cevaplar</b><span data-i18n="how.s3d">Ekrandaki yazıyı okur; cevabı talimatına ve notlarına göre hazırlar.</span></li>
+        <li><b data-i18n="how.s4t">④ Paylaşımda görünmez</b><span data-i18n="how.s4d">Panel ekran paylaşımına düşmez; izleyiciler yalnız senin ekranını görür.</span></li>
+      </ol>
+      <figure class="how-proof" data-rev>
+        <video class="real-video" src="video/gercek-kayit.mp4" poster="img/gercek-kayit.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Ghostlens gerçek ekran kaydı" data-i18n-aria="how.aria"></video>
+        <figcaption data-i18n="how.cap">Gerçek kayıt · canlı webinar örneği. Bekleme anları kısaltıldı.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Gerçek Kullanım Senaryoları -->
+  <section class="scenarios wrap" id="senaryolar">
+    <div class="section-head" data-rev>
+      <p class="eyebrow" data-i18n="scenarios.eyebrow">Gerçek Anlar · Ne Zaman Yanında?</p>
+      <h2 data-i18n-html="scenarios.h2">İhtiyacın olduğu anda,<br><em>tam istediğin gibi.</em></h2>
+    </div>
+    <div class="scenario-grid">
+      <article class="scenario-card" data-rev>
+        <span class="scenario-tag" data-i18n="scenarios.s1.tag">Yabancı Dil &amp; Global</span>
+        <h3 data-i18n="scenarios.s1.title">Uluslararası Toplantı</h3>
+        <p data-i18n="scenarios.s1.desc">Dil bariyeri olmadan, akışta kal.</p>
+      </article>
+      <article class="scenario-card" data-rev>
+        <span class="scenario-tag" data-i18n="scenarios.s2.tag">Sunum &amp; Webinar</span>
+        <h3 data-i18n="scenarios.s2.title">Sunum ve Webinar</h3>
+        <p data-i18n="scenarios.s2.desc">Zor sorulara notlarınla hazır.</p>
+      </article>
+      <article class="scenario-card" data-rev>
+        <span class="scenario-tag" data-i18n="scenarios.s3.tag">Doküman &amp; Analiz</span>
+        <h3 data-i18n="scenarios.s3.title">Yoğun Dokümanlar</h3>
+        <p data-i18n="scenarios.s3.desc">Kritik detaylar gözünden kaçmaz.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Kalıcı Talimat + Otomatik İzle -->
+  <section class="talimat wrap" id="talimat">
+    <div class="talimat-copy" data-rev>
+      <p class="eyebrow" data-i18n="talimat.eyebrow">Kalıcı Talimat + Otomatik İzle</p>
+      <h2 data-i18n-html="talimat.h2">Önceden talimatını ver.<br><em>Anında görevini yapsın.</em></h2>
+      <p class="talimat-lead" data-i18n-html="talimat.lead">Toplantı başlamadan önce ya da ekran paylaşımının ortasında Ghostlens'e ne yapacağını söyle. Sen silene kadar her yanıtta bu kuralı uygular; <b>Otomatik izle</b> açıkken (API anahtarıyla) ekran her değiştiğinde kendiliğinden kontrol eder.</p>
+      <ul class="checks">
+        <li><i></i><span data-i18n="talimat.c1">Toplantı öncesi rol ve format belirle (madde madde, 2 cümle, İngilizce/Türkçe)</span></li>
+        <li><i></i><span data-i18n="talimat.c2">Ekran değiştiğinde yalnızca söyleyecek bir şey varsa sessizce uyarır</span></li>
+        <li><i></i><span data-i18n="talimat.c3">Tek tıkla hazır komutlar: Çevir, Açıkla, Ne yapmalıyım?, Panodaki</span></li>
+      </ul>
+    </div>
+    <div class="talimat-mock" data-rev>
+      <div class="real-panel real-panel-lg">
+        <div class="rp-head">
+          <span class="rp-status"><i class="rp-dot"></i><b data-i18n="panel.watching">İzliyor</b><em data-i18n="panel.activeWindow">· Aktif pencere</em></span>
+          <span class="rp-pill" data-i18n="panel.changeArea">Alanı değiştir</span>
+          <span class="rp-pill rp-stop" data-i18n="panel.stop">Bitir</span>
+        </div>
+        <div class="rp-modes">
+          <span class="rp-chip on" data-i18n="panel.chipInst">Kalıcı talimat</span>
+          <span class="rp-chip on" data-i18n="panel.chipAuto">Otomatik izle</span>
+        </div>
+        <p class="rp-info" data-i18n="talimat.mockInfo">Kalıcı talimatın her yanıtta uygulanıyor, ekran değişince kendiliğinden bakıyor.</p>
+        <div class="rp-editor">
+          <div class="rp-editor-head"><b data-i18n="talimat.mockTitle">Kalıcı talimat</b><span data-i18n="talimat.mockClear">Sil</span><em data-i18n="talimat.mockDone">Bitti</em></div>
+          <div class="rp-editor-box" data-i18n="talimat.mockBox">Ekrana gelen İngilizce maddeleri ve tabloları takip et. Kritik bir tarih, sayı veya risk görürsen 2 kısa maddeyle uyar.</div>
+          <p class="rp-editor-hint" data-i18n="talimat.mockHint">Sen silene kadar her yanıtta uygulanır. Otomatik izle açık: ekran değişince de buna göre bakar.</p>
+        </div>
+        <div class="rp-chips"><span data-i18n="panel.qTranslate">Çevir</span><span data-i18n="panel.qExplain">Açıkla</span><span data-i18n="panel.qWhat">Ne yapmalıyım?</span><span data-i18n="panel.qClip">Panodaki</span></div>
+        <div class="rp-input"><span data-i18n="panel.input">Sor… (Enter gönderir)</span><i>↑</i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metin + Pano (Ekran kaydı açmaz) -->
+  <section class="text-mode" id="textmode">
+    <div class="tm-copy">
+      <p class="eyebrow" data-i18n="tm.eyebrow">Ekran kaydı açmaz · Metin + Pano</p>
+      <h2 data-i18n-html="tm.h2">Ekran kaydı izni istemez.<br>Menüde kayıt noktası çıkmaz.<br><em>Yalnız yazıyı okur.</em></h2>
+      <ul class="checks">
+        <li><i></i><span data-i18n="tm.c1">Ekran görüntüsü almadan Erişilebilirlik API'siyle doğrudan metni okur</span></li>
+        <li><i></i><span data-i18n="tm.c2">macOS menü çubuğunda ekran kaydı uyarısı tetiklemez</span></li>
+        <li><i></i><span data-i18n="tm.c3">İstediğinde ⌃⌘⇧4 ile kopyaladığın görseli de anında yorumlar</span></li>
+      </ul>
+    </div>
+    <div class="tm-stage">
+      <div class="menubar"><b></b><span data-i18n="split.menuFile">Dosya</span><span data-i18n="tm.menuEdit">Düzen</span><span data-i18n="split.menuView">Görünüm</span><span class="rec"><i></i><span data-i18n="tm.noRec">Ekran kaydı yok</span></span></div>
+      <div class="tm-window">
+        <div class="tm-doc">
+          <h4 data-i18n="tm.docTitle">Hizmet Sözleşmesi</h4>
+          <p class="line"></p><p class="line short"></p>
+          <p class="clause" id="tmClause"><span>7.2</span> <span>Taraflardan</span> <span>biri,</span> <span>sözleşmeyi</span> <span>en</span> <span>az</span> <span>otuz</span> <span>gün</span> <span>önceden</span> <span>yazılı</span> <span>bildirimde</span> <span>bulunarak</span> <span>feshedebilir.</span></p>
+          <p class="line"></p><p class="line"></p><p class="line short"></p>
+        </div>
+        <aside class="gpanel tm-panel real-panel">
+          <div class="rp-head">
+            <span class="rp-status"><i class="rp-dot cyan"></i><b data-i18n="tm.panelTitle">Metin + Pano</b></span>
+            <span class="rp-pill" data-i18n="tm.panelPill">kayıt yok</span>
+          </div>
+          <div class="inbox" id="tmInbox">7.2 Taraflardan biri, sözleşmeyi en az otuz gün önceden yazılı bildirimde bulunarak feshedebilir.</div>
+          <p class="a" data-words data-i18n="tm.answer">Fesih için 30 gün önceden yazılı bildirim yeterli. Ek bir sebep gerekmiyor.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kısayollar -->
+  <section class="keys wrap">
+    <h2 data-rev data-i18n="keys.h2">Elini klavyeden ayırma.</h2>
+    <div class="keygrid">
+      <article data-rev><div class="caps"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>2</kbd></div><p data-i18n="keys.k1">Alan seç, izlemeye başla</p></article>
+      <article data-rev><div class="caps"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>1</kbd></div><p data-i18n="keys.k2">Paneli göster, gizle</p></article>
+      <article data-rev><div class="caps"><kbd>⌃</kbd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>4</kbd></div><p data-i18n="keys.k3">Görüntüyü panoya al, hemen yorumlasın</p></article>
+      <article data-rev><div class="caps"><kbd>Fn</kbd><kbd>Fn</kbd></div><p data-i18n="keys.k4">Sesli yaz (macOS dikte)</p></article>
+    </div>
+  </section>
+
+  <!-- Beyinler -->
+  <section class="brains">
+    <div class="brain-copy wrap">
+      <picture data-rev>
+        <source srcset="img/key.webp" type="image/webp">
+        <img src="img/key.jpg" alt="" width="720" height="720" loading="lazy" decoding="async">
+      </picture>
+      <div>
+        <h2 data-rev data-i18n="brains.h2">Kendi hesabınla çalışır.</h2>
+        <p data-rev data-i18n="brains.p">Aboneliğini (Claude Code / Codex) ya da API anahtarını bağla. Yapay zekâ isteklerin aracı bir sunucudan geçmez, doğrudan seçtiğin sağlayıcıya gider.</p>
+      </div>
+    </div>
+    <p class="sr-only" data-i18n="brains.sr">Desteklenen sağlayıcılar: Claude, ChatGPT, OpenAI API ve DeepSeek.</p>
+    <div class="marquee" aria-hidden="true"><div class="track"><span>Claude</span><span>ChatGPT</span><span>OpenAI API</span><span>DeepSeek</span><span>Claude</span><span>ChatGPT</span><span>OpenAI API</span><span>DeepSeek</span><span>Claude</span><span>ChatGPT</span><span>OpenAI API</span><span>DeepSeek</span></div></div>
+  </section>
+
+  <!-- Ekosistemdeki Farkı -->
+  <section class="diff wrap" id="farklar" aria-label="Ekosistemdeki farkı" data-i18n-aria="diff.aria">
+    <div class="section-head" data-rev>
+      <p class="eyebrow" data-i18n="diff.eyebrow">Ekosistemdeki Farkı · Neden Ghostlens?</p>
+      <h2 data-i18n-html="diff.h2">Benzer araçlardan<br><em>temelden ayrılır.</em></h2>
+      <p class="diff-lead" data-i18n="diff.lead">Ekran paylaşımında görünmeyen yapay zekâ asistanlarının çoğu ya yüksek aylık abonelik ister ya da ağır ekran kaydıyla çalışır. Ghostlens baştan farklı bir mimari seçer.</p>
+    </div>
+
+    <div class="diff-grid">
+      <article class="diff-card" data-rev>
+        <div class="diff-card-top">
+          <span class="pillar-num">01</span>
+          <span class="diff-vs" data-i18n="diff.c1.vs">Ekran kaydı yerine</span>
+        </div>
+        <h3 data-i18n="diff.c1.title">Ekran kaydı izni istemeyen varsayılan mimari</h3>
+        <p data-i18n="diff.c1.desc">Benzer araçların neredeyse tamamı sürekli ekran görüntüsü alarak çalışır; bu hem menü çubuğunda kayıt noktası çıkarır hem de görsel token maliyetini şişirir. Ghostlens varsayılan olarak Erişilebilirlik API'siyle doğrudan metni okur.</p>
+      </article>
+
+      <article class="diff-card" data-rev>
+        <div class="diff-card-top">
+          <span class="pillar-num">02</span>
+          <span class="diff-vs" data-i18n="diff.c2.vs">Tam ekran tarama yerine</span>
+        </div>
+        <h3 data-i18n="diff.c2.title">Bölge seçimi + kalıcı talimat + otomatik izle</h3>
+        <p data-i18n="diff.c2.desc">Tüm ekranı her seferinde yakalamak veya manuel kısayol basmak zorunda kalmazsın. Yalnızca seçtiğin alanı takip eder; içerik değişip durulduğunda kalıcı talimatına göre yalnızca söyleyecek bir şey varsa sessizce konuşur.</p>
+      </article>
+
+      <article class="diff-card" data-rev>
+        <div class="diff-card-top">
+          <span class="pillar-num">03</span>
+          <span class="diff-vs" data-i18n="diff.c3.vs">Yüksek aylık paketler yerine</span>
+        </div>
+        <h3 data-i18n="diff.c3.title">Mevcut aboneliğinle ek ücretsiz çalışır</h3>
+        <p data-i18n="diff.c3.desc">Ticari bulut araçlar görünmezlik özelliğini yüksek aylık aboneliklerin arkasına kilitler; açık kaynak alternatifler ise çoğunlukla yalnızca API anahtarı ister. Ghostlens resmî CLI üzerinden mevcut Claude veya ChatGPT aboneliğinle de doğrudan çalışır.</p>
+      </article>
+
+      <article class="diff-card" data-rev>
+        <div class="diff-card-top">
+          <span class="pillar-num">04</span>
+          <span class="diff-vs" data-i18n="diff.c4.vs">Ağır Electron araçları yerine</span>
+        </div>
+        <h3 data-i18n="diff.c4.title">Native macOS SwiftUI hafifliği</h3>
+        <p data-i18n="diff.c4.desc">Tarayıcı tabanlı ağır masaüstü çerçeveleri yerine doğrudan macOS için SwiftUI ile yazılmıştır. Çok daha düşük bellek ve işlemci tüketimiyle sistemle bütünleşik, hızlı ve pürüzsüz çalışır.</p>
+      </article>
+    </div>
+
+    <div class="diff-table-wrap" data-rev>
+      <table class="diff-table">
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="diff.t.colFeat">Kriter</th>
+            <th scope="col" class="col-gl" data-i18n="diff.t.colGl">Ghostlens</th>
+            <th scope="col" data-i18n="diff.t.colSaaS">Ticari Bulut Araçlar</th>
+            <th scope="col" data-i18n="diff.t.colOss">Diğer Açık Kaynaklar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" data-i18n="diff.t.r1.k">Görünmezlik maliyeti</th>
+            <td class="col-gl"><span class="gl-mark" aria-hidden="true">✓</span><span data-i18n="diff.t.r1.gl">Ücretsiz (MIT)</span></td>
+            <td data-i18n="diff.t.r1.saas">Yüksek aylık abonelik</td>
+            <td data-i18n="diff.t.r1.oss">Ücretsiz / hibrit</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="diff.t.r2.k">Ekran okuma yöntemi</th>
+            <td class="col-gl"><span class="gl-mark" aria-hidden="true">✓</span><span data-i18n="diff.t.r2.gl">Erişilebilirlik API (kayıt noktası yok)</span></td>
+            <td data-i18n="diff.t.r2.saas">Ekran görüntüsü / kayıt</td>
+            <td data-i18n="diff.t.r2.oss">Çoğunlukla ekran görüntüsü</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="diff.t.r3.k">Hesap &amp; veri yolu</th>
+            <td class="col-gl"><span class="gl-mark" aria-hidden="true">✓</span><span data-i18n="diff.t.r3.gl">Mevcut abonelik (CLI) veya API · aracı yok</span></td>
+            <td data-i18n="diff.t.r3.saas">Kendi bulut sunucuları</td>
+            <td data-i18n="diff.t.r3.oss">Genellikle yalnızca API anahtarı</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="diff.t.r4.k">Mimari &amp; kaynak tüketimi</th>
+            <td class="col-gl"><span class="gl-mark" aria-hidden="true">✓</span><span data-i18n="diff.t.r4.gl">Native macOS SwiftUI</span></td>
+            <td data-i18n="diff.t.r4.saas">Bulut + masaüstü istemci</td>
+            <td data-i18n="diff.t.r4.oss">Çoğunlukla Electron / Tauri</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="diff.t.r5.k">Takip akışı</th>
+            <td class="col-gl"><span class="gl-mark" aria-hidden="true">✓</span><span data-i18n="diff.t.r5.gl">Bölge seçimi + kalıcı talimat + otomatik izle</span></td>
+            <td data-i18n="diff.t.r5.saas">Tam ekran / ses odaklı</td>
+            <td data-i18n="diff.t.r5.oss">Manuel kısayol / tam ekran</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Ghostlens'e Yön Ver -->
+  <section class="community wrap" id="oneri">
+    <div class="community-copy" data-rev>
+      <p class="eyebrow" data-i18n="suggest.eyebrow">Sıradaki özelliği sen belirle · Açık Kaynak</p>
+      <h2 data-i18n-html="suggest.h2">Ghostlens'e<br><em>yön ver.</em></h2>
+      <p class="talimat-lead" data-i18n="suggest.lead">Aklına gelen bir özellik, karşılaştığın bir pürüz ya da eklenmesini istediğin bir yapay zekâ mı var? Uygulamanın içinden kategori seç ve gönder; kod yazman ya da GitHub hesabın olması gerekmez. Öneriler yapay zekâ destekli olarak sınıflandırılır, açıkça geliştirilir ve sürüm notlarında anılır.</p>
+      <ul class="checks">
+        <li><i></i><span data-i18n="suggest.c1">Uygulama içinden tek tıkla kategori seçerek gönder (Özellik, UX, Hata, Yeni AI); GitHub hesabı gerekmez</span></li>
+        <li><i></i><span data-i18n="suggest.c2">Ekran görüntüsü, metin veya API anahtarı asla gönderilmez; yalnızca yazdığın öneri gider</span></li>
+        <li><i></i><span data-i18n="suggest.c3">Topluluk geri bildirimleri ve AI destekli önceliklendirmeyle her sürümde daha da güçlenir</span></li>
+      </ul>
+    </div>
+    <div class="community-mock" data-rev>
+      <div class="real-panel real-panel-lg feedback-card">
+        <div class="rp-head">
+          <span class="rp-status"><i class="rp-dot cyan"></i><b data-i18n="suggest.cardTitle">Ghostlens'e Yön Ver</b></span>
+          <span class="rp-pill" data-i18n="suggest.cardPill">doğrudan kanal</span>
+        </div>
+        <div class="fb-tags">
+          <span class="fb-tag on" data-i18n="suggest.tag1">Özellik Önerisi</span>
+          <span class="fb-tag" data-i18n="suggest.tag2">Kullanım &amp; UX</span>
+          <span class="fb-tag" data-i18n="suggest.tag3">Yeni AI / Model</span>
+          <span class="fb-tag" data-i18n="suggest.tag4">Hata</span>
+        </div>
+        <div class="fb-areas">
+          <span class="fb-area on" data-i18n="suggest.area1">#Toplantı akışı</span>
+          <span class="fb-area on" data-i18n="suggest.area2">#Kalıcı talimat</span>
+          <span class="fb-area" data-i18n="suggest.area3">#Kısayollar</span>
+        </div>
+        <div class="rp-editor">
+          <div class="rp-editor-head"><b data-i18n="suggest.editorLabel">Önerin</b><em data-i18n="suggest.editorBadge">AI destekli sınıflandırma</em></div>
+          <div class="rp-editor-box" data-i18n="suggest.editorBox">Uluslararası toplantı, teknik sunum ve doküman inceleme için tek tıkla seçilen hazır kalıcı talimat şablonları ekleyebilir misin?</div>
+          <p class="rp-editor-hint" data-i18n="suggest.editorHint">Açık bir GitHub kaydına dönüşür; sıradaki sürüm planına böyle girer.</p>
+        </div>
+        <div class="fb-foot">
+          <span data-i18n="suggest.privacy">Ekran verisi veya anahtar gönderilmez</span>
+          <a class="btn btn-sm" href="https://github.com/arifferarslan/ghostlens/issues/new/choose" target="_blank" rel="noopener" data-i18n="suggest.cta">GitHub'da öneri aç →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kurulum -->
+  <section class="install wrap" id="kurulum">
+    <h2 data-rev data-i18n="install.h2">Üç adımda hazır.</h2>
+    <ol class="steps">
+      <li><h3 data-i18n="install.s1.t">Terminal'i aç</h3><p data-i18n-html="install.s1.p"><kbd>⌘</kbd> + <kbd>Boşluk</kbd> ile Spotlight'ı aç, <b>Terminal</b> yaz ve <kbd>Enter</kbd>'a bas.</p></li>
+      <li>
+        <h3 data-i18n="install.s2.t">Komutu yapıştır, Enter'a bas</h3>
+        <p data-i18n-html="install.s2.p">Ghostlens indirilir, <b>Uygulamalar</b> klasörüne kurulur ve kendiliğinden açılır. macOS'un “doğrulanamadı” uyarısı çıkmaz. Mac şifren istenirse yaz (yazarken ekranda görünmez) ve <kbd>Enter</kbd>'a bas.</p>
+        <div class="install-cmd install-cmd-inline">
+          <div class="install-cmd-row">
+            <code>curl -fsSL https://ghostlens.fulcrax.com/install.sh | bash</code>
+            <button type="button" class="install-copy" data-copy-cmd="curl -fsSL https://ghostlens.fulcrax.com/install.sh | bash" data-i18n="cmd.copy">Kopyala</button>
+          </div>
+        </div>
+        <p class="install-note" data-i18n-html="install.s2.note">Güncellemek için de aynı komutu tekrar çalıştırman yeterli.</p>
+      </li>
+      <li><h3 data-i18n="install.s3.t">Yapay zekânı seç, izni ver</h3><p data-i18n-html="install.s3.p">Ayarlar'dan Claude, ChatGPT, OpenAI veya DeepSeek hesabını bağla. Metin + Pano modu yalnızca Erişilebilirlik izni ister. <a class="inline-link" href="ayarlar.html">Tüm ayarlar rehberi →</a></p></li>
+    </ol>
+  </section>
+
+  <!-- Bilgi -->
+  <section class="facts wrap" id="bilgi">
+    <div data-rev>
+      <h2 data-i18n="facts.reqTitle">Gerekenler</h2>
+      <ul>
+        <li data-i18n-html="facts.r1"><b>Apple Silicon</b> işlemcili Mac (M serisi)</li>
+        <li data-i18n-html="facts.r2"><b>macOS 14</b> veya üzeri</li>
+        <li data-i18n-html="facts.r3"><b>Kendi yapay zekâ hesabın</b> (Claude/ChatGPT aboneliği veya Claude/OpenAI/DeepSeek API anahtarı)</li>
+        <li data-i18n-html="facts.r4"><b>Ücretsiz ve açık kaynak (MIT)</b> — davet token'ı veya üyelik gerekmez</li>
+      </ul>
+    </div>
+    <div data-rev>
+      <h2 data-i18n="facts.privTitle">Gizlilik &amp; Verilerin</h2>
+      <ul>
+        <li data-i18n-html="facts.p1">Seçtiğin alandaki içerik, cevap üretilsin diye <b>doğrudan seçtiğin sağlayıcıya</b> gider. Aracı bir Ghostlens sunucusu yoktur.</li>
+        <li data-i18n="facts.p2">API anahtarların yalnızca bu Mac'te şifreli olarak saklanır.</li>
+        <li data-i18n-html="facts.p3">Tüm kaynak kod <a class="inline-link" href="https://github.com/arifferarslan/ghostlens" target="_blank" rel="noopener">GitHub'da açık</a> — ne gönderildiğini satır satır inceleyebilirsin.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Kapanış -->
+  <section class="finale">
+    <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+    <div class="finale-ghost" data-ghost aria-hidden="true"></div>
+    <h2 data-rev data-i18n-html="finale.h2">Bir sonraki önemli toplantıda<br><em>Ghostlens yanında olsun.</em></h2>
+    <div class="cta">
+      <a class="btn" data-magnet href="#kurulum" data-i18n="hero.ctaInstall">Mac'e kur</a>
+      <a class="btn-ghost" href="https://github.com/arifferarslan/ghostlens" target="_blank" rel="noopener" data-i18n="finale.star">GitHub'da Yıldızla</a>
+    </div>
+    <p class="req" data-i18n="finale.req">MIT Lisansı · Açık kaynak macOS SwiftUI uygulaması</p>
+  </section>
+</main>
+
+<footer class="foot"><span data-i18n="foot.copy">Ghostlens · MIT Açık Kaynak ·</span> <a class="inline-link" href="ayarlar.html" data-i18n="nav.settings">Ayarlar Rehberi</a> · <a class="inline-link" href="surum-notlari.html" data-i18n="foot.notes">Sürüm Notları</a> · <a class="inline-link" href="https://github.com/arifferarslan/ghostlens" target="_blank" rel="noopener">github.com/arifferarslan/ghostlens</a></footer>
+
+<template id="slide">
+  <div class="slide doc-slide">
+    <div class="doc-chrome">
+      <div class="doc-dots"><i></i><i></i><i></i></div>
+      <span class="doc-file" data-i18n="slide.file">Q4_Urun_Sunumu.key</span>
+      <span class="doc-page" data-i18n="slide.page">6 / 12</span>
+    </div>
+    <div class="doc-workspace">
+      <div class="doc-rail" aria-hidden="true">
+        <div class="doc-thumb"><span></span><span></span></div>
+        <div class="doc-thumb active"><span></span><span></span><span></span></div>
+        <div class="doc-thumb"><span></span><span></span></div>
+      </div>
+      <div class="doc-body">
+        <span class="sel-ring" aria-hidden="true"></span>
+        <div class="doc-meta">
+          <p class="doc-kicker" data-i18n="slide.kicker">Q4 ÜRÜN SUNUMU · SLAYT 6</p>
+          <span class="doc-lang">Q4</span>
+        </div>
+        <h3 data-i18n="slide.title">Yeni Ödeme Altyapısı</h3>
+        <div class="doc-pills" aria-hidden="true">
+          <span data-i18n="slide.p1">-18% sepet terki</span>
+          <span data-i18n="slide.p2">4,2s → 1,4s</span>
+          <span data-i18n="slide.p3">15 Ocak</span>
+        </div>
+        <p class="doc-p focus"><span data-i18n-html="slide.body">• Tek tıkla ödeme akışıyla sepet terk oranı <b>%18 azaldı</b>.<br>• Ortalama işlem süresi <b>4,2 sn → 1,4 sn</b> oldu.</span></p>
+        <p class="doc-p muted" data-i18n="slide.next">Sonraki: Canlı geçiş planı ve izleme metrikleri.</p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
+<script defer src="main.js"></script>
+</body>
+</html>

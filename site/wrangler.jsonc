@@ -1,0 +1,35 @@
+{
+  // Tanıtım, ayarlar rehberi ve gizlilik dostu indirme/ziyaretçi takibi.
+  // Yayın: cd site && npx wrangler deploy
+  "name": "ghostlens-site",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  // Asıl adres. fulcrax.com DNS'i Cloudflare'de; bu alt alan adının DNS kaydını ve sertifikasını Cloudflare kendisi yönetir.
+  "routes": [
+    { "pattern": "ghostlens.fulcrax.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html", "/ayarlar", "/ayarlar.html", "/surum-notlari", "/surum-notlari.html", "/download", "/install.sh", "/stats", "/api/stats", "/api/hit"]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SITE_ANALYTICS",
+        "class_name": "SiteAnalytics"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["SiteAnalytics"]
+    }
+  ],
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "observability": {
+    "enabled": true
+  }
+}

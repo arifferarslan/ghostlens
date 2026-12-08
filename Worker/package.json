@@ -1,0 +1,23 @@
+{
+  "name": "ghostlens-pilot-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ghostlens pilot erişim doğrulama Worker'ı",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "build:test": "esbuild src/index.ts --bundle --format=esm --outfile=.test-build/worker.js --platform=neutral --external:cloudflare:workers",
+    "build:server": "esbuild server/feedback-server.ts --bundle --format=esm --outfile=dist/feedback-server.mjs --platform=node --target=node20"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261104.1",
+    "esbuild": "^0.28.2",
+    "miniflare": "^4.20260730.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0",
+    "wrangler": "^4.158.0"
+  }
+}

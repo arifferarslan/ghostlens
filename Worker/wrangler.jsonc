@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ghostlens-pilot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-01-01",
+
+  // KV bağı. `PILOT_ACCESS`, issue #20'deki sahip yorumunda tanımlı MEVCUT
+  // namespace'e bağlanmalıdır; yeni namespace açmayın. Bu binding yalnızca
+  // yedek kopya içindir; yetkili durum Durable Object depolamasındadır.
+  "kv_namespaces": [
+    {
+      "binding": "PILOT_ACCESS",
+      "id": "99c637b257c743e5b3f10bc8bd5d8854"
+    }
+  ],
+
+  // Yetkili güvenlik durumunu sıraya sokan Durable Object. Token kayıtları,
+  // id dizini, nonce'lar ve son kullanım damgaları burada tutulur.
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PILOT_COORDINATOR",
+        "class_name": "PilotCoordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PilotCoordinator"]
+    }
+  ],
+
+  "vars": {
+    "PILOT_VERSION": "0.1.0",
+    "DOWNLOAD_BUILD_ID": "pilot",
+    "GITHUB_REPO": "arifferarslan/ghostlens"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+
+  // Secret'lar dosyaya yazılmaz:
+  //   wrangler secret put ADMIN_TOKEN
+  //   wrangler secret put SIGNING_KEY
+  //
+  // Yerel geliştirme için Worker/.dev.vars (gitignore'da):
+  //   ADMIN_TOKEN=...
+  //   SIGNING_KEY=<Ed25519 PKCS#8 DER, base64>
+}
