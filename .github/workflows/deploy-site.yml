@@ -1,0 +1,56 @@
+name: Site yayını
+
+# main'e birleşen site değişikliklerini Cloudflare'e (ghostlens-site → ghostlens.fulcrax.com) yayınlar,
+# sonra canlı appcast/DMG/install.sh'in repodakiyle aynı olduğunu doğrular.
+# Gerekli secret'lar ("production" ortamında): CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+
+on:
+  push:
+    branches: ['main']
+    paths:
+      - 'site/**'
+      - 'scripts/check-release-consistency.sh'
+      - 'scripts/check-site.sh'
+      - 'scripts/verify-live.sh'
+      - 'scripts/fetch-site-media.sh'
+      - '.github/workflows/deploy-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: ghostlens-site
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://ghostlens.fulcrax.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Worker/package-lock.json
+      - name: Site medyasını Release'ten indir (site/medya.lock)
+        run: scripts/fetch-site-media.sh
+      - name: Yayından önce denetim
+        run: |
+          scripts/check-site.sh
+          scripts/check-release-consistency.sh
+      - run: npm ci --prefix Worker
+      - name: wrangler deploy
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: ../Worker/node_modules/.bin/wrangler deploy --message "${GITHUB_SHA::7} (Actions)"
+      - name: Canlı doğrulama
+        run: scripts/verify-live.sh --site-only

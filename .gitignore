@@ -2,8 +2,21 @@
 build/
 *.app
 *.dmg
+# Sitenin sunduğu kurulum DMG'si sürümle birlikte repoda durur (appcast ile aynı sürüm; CI denetler).
+!site/public/downloads/Ghostlens.dmg
+# Video/medya repoda tutulmaz; site/medya.lock ile GitHub Release'ten indirilir.
+site/public/video/
+*.mp4
+*.mov
+*.webm
 .DS_Store
 .swiftpm/
 .signing/
 *.xcuserdata/
 .vscode/
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example

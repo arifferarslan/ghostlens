@@ -1,0 +1,4 @@
+# Repoda tutulmayan site medyası. Her satır: <site/public altındaki yol> <GitHub Release etiketi> <dosya adı> <sha256>
+# scripts/fetch-site-media.sh bunları github.com/arifferarslan/ghostlens Release'lerinden indirip sha256 ile doğrular.
+# Yeni medya: dosyayı "site-medya" Release'ine yükle (gh release upload site-medya <dosya>), buraya satır ekle.
+video/gercek-kayit.mp4 site-medya gercek-kayit.mp4 70cbc0b51303af94d749ff581b5df16de01ab98b708cf61f17a540b849d195af

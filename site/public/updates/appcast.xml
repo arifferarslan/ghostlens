@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Ghostlens</title>
+    <language>tr</language>
+    <item>
+      <title>Ghostlens 0.2.5</title>
+      <pubDate>Tue, 08 Dec 2026 00:20:44 GMT</pubDate>
+      <sparkle:version>7</sparkle:version>
+      <sparkle:shortVersionString>0.2.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://ghostlens.fulcrax.com/updates/notes-7.html</sparkle:releaseNotesLink>
+      <enclosure url="https://ghostlens.fulcrax.com/updates/Ghostlens-7.zip" length="3444722" type="application/octet-stream" sparkle:edSignature="r9c3pS6mzw6PU28h49t9Tv75HGmYOO0VieQruAAfga+rjNiCkfglxMJ3fOVjsATPijo8oEop7NZcO8h5aVK8Bg=="/>
+    </item>
+  </channel>
+</rss>
