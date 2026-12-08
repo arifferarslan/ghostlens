@@ -15,10 +15,11 @@ Ghostlens reads screen text via the macOS Accessibility API, keeps its floating 
 
 ## Why Ghostlens?
 
-- **Undetectable by default (no Screen Recording permission):** The default **Text + Clipboard** mode never takes screenshots and never asks for macOS Screen Recording permission — no menu bar recording indicator ever appears.
+- **No recording indicator by default (no Screen Recording permission):** The default **Text + Clipboard** mode reads text through the macOS Accessibility API, never takes screenshots, and never asks for Screen Recording permission, so the menu bar recording indicator does not appear.
 - **Invisible in screen shares:** All Ghostlens windows, panels, and selection overlays are excluded from screen capture in Zoom, Google Meet, Teams, and similar tools.
 - **Standing Instructions + Auto-Watch:** Give Ghostlens a persistent instruction ahead of a meeting or document review (e.g., *"Reply in 2 concise bullet points when asked"*, *"Flag risky clauses"*). With **Auto-watch** enabled, it quietly monitors the selected area as content changes and only speaks up when there is something useful to say.
 - **100% open source · bring your own AI:** No extra subscription, no invite tokens, and no proxy server. Use your existing Claude or ChatGPT subscription (via official CLIs) or your own API key (Claude, OpenAI, DeepSeek). Requests go straight from your Mac to your chosen provider.
+- **Shape Ghostlens — you decide what's next:** Send a feature idea or bug report from inside the app, no code and no GitHub account needed. It is posted as a public issue in this repository (only what you type and, if you allow, app/macOS version; never screen content or keys), labeled for triage, and shipped suggestions are referenced in the release notes.
 
 ## Key Features
 

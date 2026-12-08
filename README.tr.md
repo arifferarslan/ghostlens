@@ -15,9 +15,10 @@
 
 ### Neden Ghostlens?
 
-- **Ekran kaydı açmadan algılar (tespit edilemez):** Varsayılan **Metin + Pano** modu ekran görüntüsü almaz ve macOS Ekran Kaydı izni istemez — menü çubuğunda kayıt noktası çıkmaz. Tüm Ghostlens pencereleri ve seçim çerçevesi Zoom, Google Meet ve Teams ekran paylaşımlarına düşmez.
+- **Kayıt uyarısı yok (Ekran Kaydı izni gerekmez):** Varsayılan **Metin + Pano** modu yazıyı macOS Erişilebilirlik API'siyle okur, ekran görüntüsü almaz ve Ekran Kaydı izni istemez; menü çubuğunda kayıt noktası çıkmaz. Tüm Ghostlens pencereleri ve seçim çerçevesi Zoom, Google Meet ve Teams ekran paylaşımlarına düşmez.
 - **Kalıcı Talimat + Otomatik İzle:** Toplantı öncesi veya anında kalıcı bir talimat ver (*"Sorulursa 2 cümleyle madde madde cevap ver"*, *"Formdaki hataları yakala"*). **Otomatik izle** açıkken ekran değiştikçe sessizce takip eder, söyleyecek bir şey olduğunda konuşur.
 - **%100 açık kaynak · sıfır aracı sunucu:** Abonelik veya davet token'ı yok. Kendi Claude / ChatGPT aboneliğin ya da API anahtarınla (Claude, OpenAI, DeepSeek) çalışır; isteklerin doğrudan seçtiğin sağlayıcıya gider.
+- **Ghostlens'e Yön Ver — sıradaki özelliği sen belirle:** Özellik önerini ya da hata bildirimini uygulamanın içinden gönder; kod yazman veya GitHub hesabın gerekmez. Öneri bu repoda herkese açık bir issue olarak yayımlanır (yalnız yazdığın metin ve izin verirsen uygulama/macOS sürümü; ekran içeriği veya anahtar asla), değerlendirme için etiketlenir; hayata geçen öneriler sürüm notlarında anılır.
 
 ## Ne yapar
 

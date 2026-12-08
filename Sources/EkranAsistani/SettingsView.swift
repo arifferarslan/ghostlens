@@ -207,11 +207,11 @@ private struct AIPane: View {
                     FooterText(t("Cevaplar kendi OpenAI API anahtarınla üretilir; kullanım ücreti OpenAI hesabına yansır.",
                                  "Replies use your own OpenAI API key; usage is billed to your OpenAI account."))
                 case .claudeSubscription:
-                    FooterText(t("Cevaplar Claude aboneliğinden düşer; ayrı API anahtarı gerekmez.",
-                                 "Replies use your Claude subscription; no separate API key needed."))
+                    FooterText(t("Cevaplar resmî Claude Code CLI üzerinden mevcut aboneliğinden üretilir; ayrı API anahtarı gerekmez. CLI üzerinden çalıştığı için yanıtlar doğrudan API'ye göre birkaç saniye daha geç başlayabilir.",
+                                 "Replies use your Claude subscription via the official Claude Code CLI; no API key needed. Because it runs through the CLI, replies may start a few seconds slower than direct API."))
                 case .chatGPTSubscription:
-                    FooterText(t("Cevaplar ChatGPT aboneliğinden düşer; ayrı API anahtarı gerekmez.",
-                                 "Replies use your ChatGPT subscription; no separate API key needed."))
+                    FooterText(t("Cevaplar resmî Codex CLI üzerinden mevcut aboneliğinden üretilir; ayrı API anahtarı gerekmez. CLI üzerinden çalıştığı için yanıtlar doğrudan API'ye göre birkaç saniye daha geç başlayabilir.",
+                                 "Replies use your ChatGPT subscription via the official Codex CLI; no API key needed. Because it runs through the CLI, replies may start a few seconds slower than direct API."))
                 case .deepSeekAPI:
                     FooterText(t("Cevaplar kendi DeepSeek API anahtarınla üretilir. Ekrandan okunan metin DeepSeek sunucularına (Çin) gider; görseller gönderilmez.",
                                  "Replies use your own DeepSeek API key. On-screen text is sent to DeepSeek servers (China); images are never sent."))
@@ -717,8 +717,7 @@ private struct WatchingPane: View {
                     } else {
                         HStack(spacing: 8) {
                             Button(t("İzin ver…", "Grant permission…")) {
-                                settings.captureMode.requestPermission()
-                                settings.captureMode.openPermissionSettings()
+                                settings.captureMode.requestAndOpenPermissionSettings()
                             }
                             .buttonStyle(.borderedProminent)
                             Button(t("Yeniden Başlat", "Relaunch")) {
@@ -853,8 +852,11 @@ private struct PrivacyPane: View {
             } header: {
                 Text(t("Görünmezlik", "Invisibility"))
             } footer: {
-                FooterText(t("Bazı yeni ekran yakalama araçları bu işarete uymayabilir; önemli bir toplantıdan önce bir kez dene.",
-                             "Some third-party capture tools may ignore this flag; test once before an important meeting."))
+                FooterText(settings.hideFromScreenSharing
+                    ? t("Hızlı test: panel açıkken ⌘⇧3 ile ekran görüntüsü al — çekilen görüntüde panelin görünmediğini doğrulayabilirsin. Bazı ekran yakalama araçları bu işarete uymayabilir; önemli bir toplantıdan önce bir kez dene.",
+                        "Quick test: press ⌘⇧3 while the panel is open — you'll see the panel is completely absent from the screenshot. Some capture tools may ignore this flag; test once before an important meeting.")
+                    : t("Gizli mod kapalı; panel ekran paylaşımlarında ve ekran görüntülerinde görünür.",
+                        "Stealth mode is off; the panel will appear in screen shares and screenshots."))
             }
 
             Section(t("Ne gönderiliyor", "What is sent")) {
@@ -926,21 +928,30 @@ private struct AboutPane: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 360)
-            HStack(spacing: 10) {
-                Button(t("Güncellemeleri Denetle", "Check for Updates")) {
-                    UpdateService.shared.checkForUpdates()
-                }
-                .buttonStyle(.borderedProminent)
-                Button(t("GitHub'da İncele", "View on GitHub")) {
-                    if let url = URL(string: FeedbackComposer.repoURL) {
-                        NSWorkspace.shared.open(url)
+            VStack(spacing: 8) {
+                HStack(spacing: 10) {
+                    Button(t("Güncellemeleri Denetle", "Check for Updates")) {
+                        UpdateService.shared.checkForUpdates()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    Button(t("Sürüm Notları", "Release Notes")) {
+                        if let url = URL(string: "https://ghostlens.fulcrax.com/surum-notlari.html") {
+                            NSWorkspace.shared.open(url)
+                        }
                     }
                 }
-                Button(t("Geliştiriciye Öneride Bulun", "Suggest to Developer")) {
-                    if let onOpenFeedback {
-                        onOpenFeedback()
-                    } else if let url = URL(string: "\(FeedbackComposer.repoURL)/issues/new/choose") {
-                        NSWorkspace.shared.open(url)
+                HStack(spacing: 10) {
+                    Button(t("GitHub'da İncele", "View on GitHub")) {
+                        if let url = URL(string: FeedbackComposer.repoURL) {
+                            NSWorkspace.shared.open(url)
+                        }
+                    }
+                    Button(t("Ghostlens'e Yön Ver", "Shape Ghostlens")) {
+                        if let onOpenFeedback {
+                            onOpenFeedback()
+                        } else if let url = URL(string: "\(FeedbackComposer.repoURL)/issues/new/choose") {
+                            NSWorkspace.shared.open(url)
+                        }
                     }
                 }
             }

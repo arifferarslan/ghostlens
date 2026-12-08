@@ -39,14 +39,14 @@ final class L10nTests: XCTestCase {
     func testSwitchingAppSettingsLanguageUpdatesLocalizedStrings() {
         AppSettings.shared.language = .tr
         XCTAssertEqual(UserDefaults.standard.string(forKey: "appLanguage"), "tr")
-        XCTAssertEqual(L10n.t("Geliştiriciye Öneride Bulun", "Suggest to Developer"), "Geliştiriciye Öneride Bulun")
+        XCTAssertEqual(L10n.t("Ghostlens'e Yön Ver", "Shape Ghostlens"), "Ghostlens'e Yön Ver")
         XCTAssertEqual(SettingsPane.general.title, "Genel")
         XCTAssertEqual(FeedbackCategory.feature.title, "Özellik")
         XCTAssertEqual(CaptureMode.text.title, "Metin + Pano")
 
         AppSettings.shared.language = .en
         XCTAssertEqual(UserDefaults.standard.string(forKey: "appLanguage"), "en")
-        XCTAssertEqual(L10n.t("Geliştiriciye Öneride Bulun", "Suggest to Developer"), "Suggest to Developer")
+        XCTAssertEqual(L10n.t("Ghostlens'e Yön Ver", "Shape Ghostlens"), "Shape Ghostlens")
         XCTAssertEqual(SettingsPane.general.title, "General")
         XCTAssertEqual(FeedbackCategory.feature.title, "Feature")
         XCTAssertEqual(CaptureMode.text.title, "Text + Clipboard")

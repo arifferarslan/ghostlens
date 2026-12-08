@@ -101,6 +101,28 @@ final class PilotAccessService: ObservableObject, AccessAuthorizing {
         return false
     }
 
+    /// Yapılandırılmış sunucu taban adresi (ör. `/v1/feedback` ucu için).
+    var apiBaseURL: URL? { config?.baseURL }
+
+    /// Geçerli ve süresi dolmamış imzalı erişim belgesini base64 JSON olarak döndürür.
+    /// Pilot erişimi kapalıysa veya geçerli belge yoksa `nil`.
+    func currentSignedAccessHeader() -> String? {
+        guard let config,
+              let text = store.load(account: Self.documentAccount),
+              !text.isEmpty,
+              let data = Data(base64Encoded: text),
+              let signed = try? JSONDecoder().decode(SignedAccess.self, from: data),
+              let raw = deviceKey(createIfMissing: false)?.publicKey.rawRepresentation,
+              (try? AccessVerifier.verify(
+                  signed, publicKey: config.signingKey,
+                  deviceFingerprint: AccessCrypto.fingerprint(rawPublicKey: raw),
+                  expectedBuildID: config.buildID
+              )) != nil else {
+            return nil
+        }
+        return text
+    }
+
     // MARK: - Açılış
 
     func bootstrap() async {

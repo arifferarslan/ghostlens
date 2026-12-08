@@ -136,8 +136,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                             self.settingsWindow?.title = tabs.tabViewItems[idx].label
                         }
                     }
-                    self.feedbackWindow?.title = L10n.t("Geliştiriciye Öneride Bulun — Ghostlens",
-                                                        "Suggest to Developer — Ghostlens")
+                    self.feedbackWindow?.title = L10n.t("Ghostlens'e Yön Ver",
+                                                        "Shape Ghostlens")
                 }
             }
     }
@@ -166,8 +166,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Log.write("alan seçimi istendi, mod: \(mode.rawValue), izin: \(mode.hasPermission)")
         guard mode.hasPermission else {
             panel.show()
-            mode.requestPermission()
-            mode.openPermissionSettings()
+            mode.requestAndOpenPermissionSettings()
             return
         }
         let wasVisible = panel.isVisible
@@ -209,18 +208,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func openFeedback() {
-        if feedbackWindow == nil {
-            let hosting = NSHostingController(rootView: FeedbackView { [weak self] in
-                self?.feedbackWindow?.close()
-            })
+        let hosting = NSHostingController(rootView: FeedbackView { [weak self] in
+            self?.feedbackWindow?.close()
+            self?.feedbackWindow = nil
+        })
+        if let existing = feedbackWindow {
+            existing.contentViewController = hosting
+        } else {
             let window = NSWindow(contentViewController: hosting)
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
             window.applySharingPreference()
             feedbackWindow = window
         }
-        feedbackWindow?.title = L10n.t("Geliştiriciye Öneride Bulun — Ghostlens",
-                                       "Suggest to Developer — Ghostlens")
+        feedbackWindow?.title = L10n.t("Ghostlens'e Yön Ver",
+                                       "Shape Ghostlens")
         feedbackWindow?.center()
         NSApp.activate(ignoringOtherApps: true)
         feedbackWindow?.makeKeyAndOrderFront(nil)
@@ -272,7 +274,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         appMenu.addItem(item(L10n.t("Ayarlar…", "Settings…"), key: ",", modifiers: [.command]) { [weak self] in
             self?.openSettings()
         })
-        appMenu.addItem(item(L10n.t("Geliştiriciye Öneride Bulun…", "Suggest to Developer…")) { [weak self] in
+        appMenu.addItem(item(L10n.t("Ghostlens'e Yön Ver…", "Shape Ghostlens…")) { [weak self] in
             self?.openFeedback()
         })
         appMenu.addItem(item(L10n.t("Güncellemeleri Denetle…", "Check for Updates…")) {
@@ -309,7 +311,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         })
         menu.addItem(.separator())
         menu.addItem(item(L10n.t("Ayarlar…", "Settings…")) { [weak self] in self?.openSettings() })
-        menu.addItem(item(L10n.t("Geliştiriciye Öneride Bulun…", "Suggest to Developer…")) { [weak self] in
+        menu.addItem(item(L10n.t("Ghostlens'e Yön Ver…", "Shape Ghostlens…")) { [weak self] in
             self?.openFeedback()
         })
         menu.addItem(item(L10n.t("Güncellemeleri Denetle…", "Check for Updates…")) {

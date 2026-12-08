@@ -136,12 +136,12 @@ final class ScreenReader: @unchecked Sendable {
         images = []
         collect(target.window, clip: clip, depth: 0, visited: &visited, total: &total, lines: &lines, roles: &roles)
         // Chrome/Electron erişilebilirlik ağacını açıldıktan sonra birkaç yüz milisaniyede kurar.
-        // İlk okuma boş dönerse ağaç dolana kadar kısa aralıklarla yeniden dene.
+        // İlk okuma boş ya da yalnızca pencere başlığıyla dönerse ağaç dolana kadar kısa aralıklarla yeniden dene.
         var attempt = 0
-        while justEnabled && lines.isEmpty && attempt < 8 {
+        while ScreenReader.shouldRetryFirstRead(justEnabled: justEnabled, lines: lines, attempt: attempt) {
             attempt += 1
             Thread.sleep(forTimeInterval: 0.35)
-            visited = 0; total = 0; roles = [:]; images = []
+            lines = []; visited = 0; total = 0; roles = [:]; images = []
             collect(target.window, clip: clip, depth: 0, visited: &visited, total: &total, lines: &lines, roles: &roles)
         }
         let top = roles.sorted { $0.value > $1.value }.prefix(12).map { "\($0.key)=\($0.value)" }.joined(separator: " ")
@@ -203,6 +203,14 @@ final class ScreenReader: @unchecked Sendable {
     private func close(_ a: CGRect, _ b: CGRect) -> Bool {
         abs(a.minX - b.minX) < 4 && abs(a.minY - b.minY) < 4 &&
         abs(a.width - b.width) < 4 && abs(a.height - b.height) < 4
+    }
+
+    static let firstReadRetryLimit = 8
+
+    /// Web erişilebilirliği bu okumada ilk kez açıldıysa ağaç henüz dolmamış olabilir.
+    /// Chrome bu sırada yalnızca pencere başlığını verir; tek satır da boş sayılır.
+    static func shouldRetryFirstRead(justEnabled: Bool, lines: [String], attempt: Int) -> Bool {
+        justEnabled && lines.count <= 1 && attempt < firstReadRetryLimit
     }
 
     /// Chrome ve Electron uygulamaları web içeriğinin erişilebilirlik ağacını ancak istenince açar.

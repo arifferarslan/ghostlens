@@ -91,6 +91,17 @@ enum CaptureMode: String, CaseIterable, Identifiable {
             }
         }
     }
+
+    /// İzni ister ve macOS TCC kaydı yazıldıktan kısa bir süre sonra Sistem Ayarları'nı açar;
+    /// böylece Ghostlens listede kendiliğinden hazır görünür.
+    @MainActor
+    func requestAndOpenPermissionSettings() {
+        requestPermission()
+        let mode = self
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+            mode.openPermissionSettings()
+        }
+    }
 }
 
 /// Kullanıcı ayarları. API anahtarları Mac'e bağlı şifreli dosyada (AppSecrets), gerisi UserDefaults'ta durur.

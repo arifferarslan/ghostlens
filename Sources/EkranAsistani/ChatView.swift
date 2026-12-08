@@ -209,7 +209,7 @@ struct ChatView: View {
             Divider()
             Button(t("Güncellemeleri Denetle…", "Check for Updates…"),
                    systemImage: "arrow.triangle.2.circlepath", action: actions.checkForUpdates)
-            Button(t("Geliştiriciye Öneride Bulun…", "Suggest to Developer…"),
+            Button(t("Ghostlens'e Yön Ver…", "Shape Ghostlens…"),
                    systemImage: "lightbulb.max", action: actions.openFeedback)
             Button(t("Ayarlar…", "Settings…"), systemImage: "gearshape", action: actions.openSettings)
             Button(t("Paneli gizle  ⌘⇧1", "Hide panel  ⌘⇧1"), systemImage: "eye.slash", action: actions.hidePanel)
@@ -267,10 +267,10 @@ struct ChatView: View {
                     .background(Capsule().fill(Theme.cyan.opacity(0.10)))
                     .overlay(Capsule().stroke(Theme.cyan.opacity(0.24)))
                     .help(settings.captureMode == .text
-                          ? t("Ekran paylaşımında görünmez · Metin + Pano modu aktif (ekran kaydı noktası çıkmaz).",
-                              "Hidden from screen sharing · Text + Clipboard mode active (no screen recording indicator).")
-                          : t("Ekran paylaşımında görünmez (Zoom, Meet, Teams bu pencereyi göremez).",
-                              "Hidden from screen sharing (invisible to Zoom, Meet, and Teams)."))
+                          ? t("Ekran paylaşımında görünmez · Metin + Pano modu aktif (kayıt noktası çıkmaz). Test etmek için panel açıkken ⌘⇧3 ile ekran görüntüsü alabilirsin; görüntüde görünmez.",
+                              "Hidden from screen sharing · Text + Clipboard mode active (no recording dot). To test, press ⌘⇧3 while open — it won't appear in the screenshot.")
+                          : t("Ekran paylaşımında görünmez (Zoom, Meet, Teams göremez). Test etmek için panel açıkken ⌘⇧3 ile ekran görüntüsü alabilirsin; görüntüde görünmez.",
+                              "Hidden from screen sharing (invisible to Zoom, Meet, Teams). To test, press ⌘⇧3 while open — it won't appear in the screenshot."))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Label(behaviorText, systemImage: "info.circle")
@@ -475,7 +475,7 @@ struct ChatView: View {
             Button(action: actions.openFeedback) {
                 HStack(spacing: 6) {
                     Image(systemName: "lightbulb.max.fill").foregroundStyle(Theme.cyan)
-                    Text(t("Geliştiriciye Öneride Bulun", "Suggest to Developer"))
+                    Text(t("Ghostlens'e Yön Ver", "Shape Ghostlens"))
                     Spacer()
                     Image(systemName: "arrow.up.right").font(.system(size: 9)).foregroundStyle(.tertiary)
                 }
@@ -486,8 +486,8 @@ struct ChatView: View {
                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.white.opacity(0.08)))
             }
             .buttonStyle(.plain)
-            .help(t("Doğrudan geliştiriciye etiketli özellik önerisi veya hata bildirimi gönder.",
-                    "Send a tagged feature idea or bug report directly to the developer."))
+            .help(t("Sıradaki özelliği sen belirle: önerini ya da hata bildirimini gönder.",
+                    "Decide what comes next: send your idea or bug report."))
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 12)
@@ -506,16 +506,15 @@ struct ChatView: View {
                 detail: hasPermission
                     ? t("İzin verildi", "Permission granted")
                     : (waitingForPermission
-                       ? t("Sistem Ayarları'nda Ghostlens'i aç; burası kendiliğinden güncellenir.",
-                           "Turn on Ghostlens in System Settings; updates automatically.")
+                       ? t("Sistem Ayarları'nda Ghostlens'i aç (listede yoksa + ile Uygulamalar'dan ekle); burası kendiliğinden güncellenir.",
+                           "Turn on Ghostlens in System Settings (if not listed, click + to add it from Applications); updates automatically.")
                        : t("Yalnızca seçtiğin alandaki yazıları okumak için gerekir.",
                            "Needed only to read text from the region you select.")),
                 done: hasPermission,
                 buttonTitle: hasPermission ? nil : t("İzin ver", "Allow"),
                 action: {
                     waitingForPermission = true
-                    settings.captureMode.requestPermission()
-                    settings.captureMode.openPermissionSettings()
+                    settings.captureMode.requestAndOpenPermissionSettings()
                 }
             )
 
